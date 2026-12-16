@@ -37,9 +37,11 @@ h1,h2{font-family:Outfit,sans-serif;margin:0;line-height:1.05}
 <style>
 #auth{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(24px + var(--st)) 24px calc(24px + var(--sb));overflow-y:auto;
 background:radial-gradient(120% 60% at 0% 0%,#ff4d6d55,transparent 60%),radial-gradient(100% 60% at 100% 100%,#3de0ff44,transparent 60%),var(--bg)}
-.logo{font-family:Outfit;font-weight:800;font-size:52px;letter-spacing:-1px}
-.logo b{color:var(--acc)}
-.tag{color:var(--mute);margin:6px 0 32px}
+.brand{display:grid;justify-items:center;gap:12px}
+.appicon{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px #0008}
+.logo{font-family:Outfit;font-weight:800;font-size:40px;letter-spacing:-.5px}
+.tag{color:var(--mute);margin:6px 0 32px;text-align:center}
+#auth>*{width:100%;max-width:420px;margin-inline:auto}
 .tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:16px}
 .tabs button{flex:1;height:44px;border-radius:11px;color:var(--mute);font-weight:600}
 .tabs button.on{background:var(--ink);color:var(--bg)}
@@ -48,7 +50,7 @@ background:radial-gradient(120% 60% at 0% 0%,#ff4d6d55,transparent 60%),radial-g
 .hint{font-size:13px;color:var(--mute);margin-top:18px;max-width:420px}
 </style>
 <section id="auth" class="hide">
-  <div class="logo">clip<b>z</b></div>
+  <div class="brand"><svg class="appicon" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#17171f"/><path d="M37 27v46l37-23z" fill="#ff4d6d" transform="translate(-4 0)"/><path d="M37 27v46l37-23z" fill="#3de0ff" transform="translate(4 0)"/><path d="M37 27v46l37-23z" fill="#f5f5f7"/></svg><div class="logo">Clipz</div></div>
   <p class="tag">Короткие видео для своих</p>
   <div class="tabs"><button id="tLogin" class="on">Вход</button><button id="tReg">Регистрация</button></div>
   <form id="authForm" autocomplete="on">
@@ -94,7 +96,7 @@ nav{position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sb)
 nav button{flex:1;display:grid;place-items:center;align-content:center;gap:2px;font-size:12px;color:var(--mute)}
 nav button.on{color:var(--ink)}
 nav svg{width:26px;height:26px}
-nav .plus span{width:52px;height:34px;border-radius:10px;background:linear-gradient(90deg,var(--acc2) 0 12%,var(--ink) 12% 88%,var(--acc) 88%);display:grid;place-items:center;color:var(--bg);font-size:26px;font-weight:700}
+nav .plus span{width:52px;height:34px;border-radius:10px;background:linear-gradient(90deg,var(--acc) 0 12%,var(--ink) 12% 88%,var(--acc2) 88%);display:grid;place-items:center;color:var(--bg);font-size:26px;font-weight:700}
 </style>
 <section id="app" class="hide">
   <div class="view" id="vFeed">
@@ -106,7 +108,7 @@ nav .plus span{width:52px;height:34px;border-radius:10px;background:linear-gradi
 <style>
 .page{height:100%;overflow-y:auto;padding:calc(20px + var(--st)) 18px 24px}
 .page h2{font-size:32px;margin-bottom:18px}
-#pick{border:2px dashed var(--line);border-radius:18px;aspect-ratio:9/12;max-height:52vh;width:100%;display:grid;place-items:center;text-align:center;color:var(--mute);overflow:hidden;position:relative;background:var(--card)}
+#pick{border:2px dashed var(--line);border-radius:18px;aspect-ratio:9/12;max-height:44vh;width:100%;display:grid;place-items:center;text-align:center;color:var(--mute);overflow:hidden;position:relative;background:var(--card)}
 #pick video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #pick b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 #upForm{display:grid;gap:12px;max-width:520px;margin:0 auto}
@@ -114,12 +116,26 @@ nav .plus span{width:52px;height:34px;border-radius:10px;background:linear-gradi
 .prog{height:6px;background:var(--card);border-radius:3px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 .small{font-size:13px;color:var(--mute)}
+#trim{display:grid;gap:8px}
+.tline{position:relative;height:60px;border-radius:12px;background:var(--card);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.tline canvas{position:absolute;inset:0;width:100%;height:100%}
+.tsel{position:absolute;top:0;bottom:0;border:3px solid #fff;border-inline-width:18px;border-radius:10px;box-shadow:0 0 0 999px #000b;pointer-events:none}
+.tsel::before,.tsel::after{content:"";position:absolute;top:50%;width:3px;height:18px;margin-top:-9px;background:#0b0b10;border-radius:2px}
+.tsel::before{left:-11px}.tsel::after{right:-11px}
+.tph{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);pointer-events:none}
+.tinfo{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.tinfo b{color:var(--ink)}
 </style>
   <div class="view hide" id="vUp">
     <div class="page">
       <form id="upForm">
         <h2>Новое видео</h2>
         <label id="pick"><input id="file" type="file" accept="video/*" class="hide"><div><b>Выбрать видео</b>из галереи или снять сейчас<br>до 50 МБ</div></label>
+        <div id="trim" class="hide">
+          <div class="tline" id="tline"><canvas id="tthumbs"></canvas><div class="tsel" id="tsel"></div><i class="tph" id="tph"></i></div>
+          <div class="tinfo"><span id="tRange">0:00 – 0:00</span><b id="tLen"></b></div>
+          <div class="small">Потяните края рамки, чтобы обрезать видео</div>
+        </div>
         <textarea id="caption" placeholder="Подпись, #хэштеги…" maxlength="300"></textarea>
         <div class="prog hide" id="prog"><i></i></div>
         <div class="small" id="upMsg"></div>
@@ -281,6 +297,8 @@ async function start() {
 }
 
 /* ---------- лента ---------- */
+const trimOf = u => { const m = /#t=([\d.]+)(?:,([\d.]+))?$/.exec(u || ''); return m ? { base: u.slice(0, m.index), s: +m[1], e: m[2] ? +m[2] : 0 } : { base: u || '', s: 0, e: 0 }; };
+const mmss = t => { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 const SEL = 'id,url,path,caption,created_at,user_id,profiles!videos_user_id_fkey(username),likes(count),comments(count)';
 const norm = v => ({ ...v, name: v.profiles?.username || 'user', lc: v.likes?.[0]?.count || 0, cc: v.comments?.[0]?.count || 0 });
 
@@ -304,7 +322,7 @@ async function loadFeed() {
 
 function slideHTML(v) {
   return `<div class="slide" data-id="${esc(v.id)}">
-    <video src="${esc(v.url)}" playsinline loop muted preload="metadata"></video>
+    ${(T => `<video src="${esc(T.base)}#t=${T.s}" data-s="${T.s}" data-e="${T.e}" playsinline ${T.s || T.e ? '' : 'loop'} muted preload="metadata"></video>`)(trimOf(v.url))}
     <div class="shade"></div>
     <div class="meta"><div class="who">@${esc(v.name)}</div><div class="cap">${esc(v.caption)}</div></div>
     <div class="side">
@@ -318,10 +336,15 @@ function slideHTML(v) {
 const io = new IntersectionObserver(ents => {
   for (const en of ents) {
     const vid = en.target.querySelector('video');
-    if (en.isIntersecting && en.intersectionRatio > .6) { vid.muted = muted; vid.play().catch(() => {}); en.target.classList.remove('paused'); }
+    if (en.isIntersecting && en.intersectionRatio > .6) { vid.muted = muted; const s0 = +vid.dataset.s || 0; if (vid.currentTime < s0 - .2) vid.currentTime = s0; vid.play().catch(() => {}); en.target.classList.remove('paused'); }
     else { vid.pause(); }
   }
 }, { threshold: [0, .6, 1] });
+
+// обрезанные видео крутятся только в выбранном отрезке
+const feedEl = $('feed');
+feedEl.addEventListener('timeupdate', e => { const v = e.target, en = +v.dataset.e || 0; if (en && v.currentTime >= en) v.currentTime = +v.dataset.s || 0; }, true);
+feedEl.addEventListener('ended', e => { const v = e.target; v.currentTime = +v.dataset.s || 0; v.play().catch(() => {}); }, true);
 
 function renderFeed() {
   io.disconnect();
@@ -460,6 +483,7 @@ $('file').addEventListener('change', () => {
   const pv = document.createElement('video');
   pv.src = URL.createObjectURL(f); pv.muted = true; pv.playsInline = true; pv.loop = true; pv.autoplay = true;
   $('pick').appendChild(pv);
+  setupTrim(pv);
   $('upBtn').disabled = false;
   $('upMsg').textContent = (f.size / 1048576).toFixed(1) + ' МБ';
 });
@@ -477,7 +501,8 @@ $('upForm').addEventListener('submit', async e => {
     const path = `${me.id}/${Date.now()}.${ext}`;
     const { error: upErr } = await sb.storage.from('videos').upload(path, picked, { contentType: type, upsert: false });
     if (upErr) throw upErr;
-    const url = sb.storage.from('videos').getPublicUrl(path).data.publicUrl;
+    let url = sb.storage.from('videos').getPublicUrl(path).data.publicUrl;
+    if (tr && (tr.s > .05 || tr.e < tr.dur - .05)) url += '#t=' + tr.s.toFixed(2) + ',' + tr.e.toFixed(2);
     const { error } = await sb.from('videos').insert({ user_id: me.id, url, path, caption: $('caption').value.trim() });
     if (error) throw error;
     bar.style.width = '100%';
@@ -493,6 +518,81 @@ $('upForm').addEventListener('submit', async e => {
 function resetUpload() {
   picked = null; $('file').value = ''; $('caption').value = ''; $('upMsg').textContent = '';
   $('pick').querySelector('video')?.remove(); $('upBtn').disabled = true;
+  $('trim').classList.add('hide'); tr = null;
+}
+
+/* ---------- обрезка видео ---------- */
+const MAXLEN = 180; // максимум 3 минуты
+let tr = null; // { v, dur, s, e }
+function setupTrim(pv) {
+  tr = null; $('trim').classList.add('hide');
+  pv.addEventListener('loadedmetadata', () => {
+    const dur = pv.duration;
+    if (!isFinite(dur) || dur < 1.5) return;
+    tr = { v: pv, dur, s: 0, e: Math.min(dur, MAXLEN) };
+    $('trim').classList.remove('hide');
+    drawTrim(); thumbs(pv.src, dur);
+  }, { once: true });
+  pv.addEventListener('timeupdate', () => {
+    if (!tr || tr.drag) return;
+    if (pv.currentTime >= tr.e || pv.currentTime < tr.s - .3) pv.currentTime = tr.s;
+    $('tph').style.left = (pv.currentTime / tr.dur * 100) + '%';
+  });
+}
+function drawTrim() {
+  if (!tr) return;
+  const { dur, s, e } = tr;
+  const sel = $('tsel');
+  sel.style.left = (s / dur * 100) + '%';
+  sel.style.width = ((e - s) / dur * 100) + '%';
+  $('tRange').textContent = mmss(s) + ' – ' + mmss(e);
+  $('tLen').textContent = (e - s).toFixed(1).replace('.0', '') + ' сек';
+}
+async function thumbs(src, dur) {
+  const cv = $('tthumbs'), box = $('tline'), dpr = devicePixelRatio || 1;
+  cv.width = box.clientWidth * dpr; cv.height = box.clientHeight * dpr;
+  const ctx = cv.getContext('2d'), n = 8, w = cv.width / n;
+  const tv = document.createElement('video');
+  tv.muted = true; tv.playsInline = true; tv.preload = 'auto'; tv.src = src;
+  const wait = (ev, ms) => new Promise(r => { const t = setTimeout(r, ms); tv.addEventListener(ev, () => { clearTimeout(t); r(); }, { once: true }); });
+  await wait('loadeddata', 3000);
+  for (let i = 0; i < n; i++) {
+    if (!tr || tr.v.src !== src) return;
+    tv.currentTime = Math.min(dur - .05, (i + .5) * dur / n);
+    await wait('seeked', 2000);
+    try {
+      const vw = tv.videoWidth, vh = tv.videoHeight; if (!vw) continue;
+      const sc = Math.max(w / vw, cv.height / vh), dw = vw * sc, dh = vh * sc;
+      ctx.save(); ctx.beginPath(); ctx.rect(i * w, 0, w, cv.height); ctx.clip();
+      ctx.drawImage(tv, i * w + (w - dw) / 2, (cv.height - dh) / 2, dw, dh); ctx.restore();
+    } catch { return; }
+  }
+  tv.removeAttribute('src'); tv.load();
+}
+{
+  const box = $('tline');
+  const tAt = x => { const r = box.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)) * tr.dur; };
+  box.addEventListener('pointerdown', e => {
+    if (!tr) return;
+    const r = box.getBoundingClientRect(), px = t => r.left + t / tr.dur * r.width;
+    const dl = Math.abs(e.clientX - px(tr.s)), dr = Math.abs(e.clientX - px(tr.e));
+    const inside = e.clientX > px(tr.s) + 22 && e.clientX < px(tr.e) - 22;
+    tr.drag = inside ? 'move' : (dl <= dr ? 'l' : 'r');
+    tr.x0 = tAt(e.clientX); tr.s0 = tr.s; tr.e0 = tr.e;
+    tr.v.pause(); box.setPointerCapture(e.pointerId); move(e);
+  });
+  const move = e => {
+    if (!tr?.drag) return;
+    const t = tAt(e.clientX), MIN = 1;
+    if (tr.drag === 'l') { tr.s = Math.max(0, Math.max(tr.e - MAXLEN, Math.min(t, tr.e - MIN))); tr.v.currentTime = tr.s; }
+    else if (tr.drag === 'r') { tr.e = Math.min(tr.dur, Math.min(tr.s + MAXLEN, Math.max(t, tr.s + MIN))); tr.v.currentTime = tr.e; }
+    else { const len = tr.e0 - tr.s0; let ns = tr.s0 + (t - tr.x0); ns = Math.max(0, Math.min(tr.dur - len, ns)); tr.s = ns; tr.e = ns + len; tr.v.currentTime = tr.s; }
+    $('tph').style.left = (tr.v.currentTime / tr.dur * 100) + '%';
+    drawTrim();
+  };
+  box.addEventListener('pointermove', move);
+  const up = () => { if (!tr?.drag) return; tr.drag = null; tr.v.currentTime = tr.s; tr.v.play().catch(() => {}); };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
 }
 
 /* ---------- профиль ---------- */
@@ -504,7 +604,7 @@ async function loadMe() {
   myVideos = (data || []).map(norm);
   $('stV').textContent = myVideos.length;
   $('stL').textContent = fmt(myVideos.reduce((a, v) => a + v.lc, 0));
-  $('myGrid').innerHTML = myVideos.map(v => `<div class="cell" data-id="${esc(v.id)}"><video src="${esc(v.url)}#t=0.1" muted playsinline preload="metadata"></video><span class="lk">♥ ${fmt(v.lc)}</span><button class="del" aria-label="Удалить">🗑</button></div>`).join('')
+  $('myGrid').innerHTML = myVideos.map(v => `<div class="cell" data-id="${esc(v.id)}"><video src="${esc(trimOf(v.url).base)}#t=${trimOf(v.url).s + .1}" muted playsinline preload="metadata"></video><span class="lk">♥ ${fmt(v.lc)}</span><button class="del" aria-label="Удалить">🗑</button></div>`).join('')
     || '<p class="small" style="grid-column:1/-1;text-align:center;padding:20px">У вас пока нет видео</p>';
 }
 let delArm = null;
