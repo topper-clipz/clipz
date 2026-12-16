@@ -373,9 +373,10 @@ async function shareText(text) {
   try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text); toast('Ссылка скопирована'); } catch { toast('Не удалось скопировать'); }
 }
-const appLine = () => APK ? '\n\n📲 Скачать Clipz для Android: ' + APK : '';
-const shareVideo = v => shareText('🎬 Видео от @' + v.name + ' в Clipz' + (v.caption ? ': ' + v.caption : '') + '\n' + v.url + appLine());
-$('shareApp').onclick = () => APK ? shareText('Присоединяйся ко мне в Clipz — короткие видео для своих!' + appLine()) : toast('Ссылка на APK не указана в config.js', 3000);
+const appLine = () => APK ? '\n\n🤖 Android: ' + APK : '';
+const WEB = CFG.webUrl || '';
+const shareVideo = v => shareText('🎬 Видео от @' + v.name + ' в Clipz' + (v.caption ? ': ' + v.caption : '') + '\n' + (WEB ? WEB + '?v=' + encodeURIComponent(v.id) : v.url) + appLine());
+$('shareApp').onclick = () => APK ? shareText('Присоединяйся ко мне в Clipz — короткие видео для своих!' + appLine() + (WEB ? '\n\n📱 iPhone: ' + WEB + '\n(Safari → Поделиться → На экран «Домой»)' : '')) : toast('Ссылка на APK не указана в config.js', 3000);
 
 $('refresh').onclick = () => loadFeed();
 
