@@ -68,13 +68,17 @@ public class MainActivity extends Activity {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = callback;
 
+                String[] accept = params.getAcceptTypes();
+                String type = (accept != null && accept.length > 0 && accept[0] != null && !accept[0].isEmpty()) ? accept[0] : "*/*";
+                boolean isVideo = type.startsWith("video");
+
                 Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
                 pick.addCategory(Intent.CATEGORY_OPENABLE);
-                pick.setType("video/*");
+                pick.setType(type);
 
-                Intent chooser = Intent.createChooser(pick, "Выберите видео");
-                Intent camera = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
-                if (camera.resolveActivity(getPackageManager()) != null) {
+                Intent chooser = Intent.createChooser(pick, isVideo ? "Выберите видео" : "Выберите фото");
+                Intent camera = new Intent(isVideo ? MediaStore.ACTION_VIDEO_CAPTURE : MediaStore.ACTION_IMAGE_CAPTURE);
+                if (isVideo && camera.resolveActivity(getPackageManager()) != null) {
                     chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[]{camera});
                 }
                 try {
