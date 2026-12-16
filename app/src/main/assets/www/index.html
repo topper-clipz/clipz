@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Clipz</title>
+<meta name="description" content="Короткие видео: лента, лайки, комментарии">
+<meta name="theme-color" content="#0b0b10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b10;--card:#17171f;--line:#2a2a36;--ink:#f5f5f7;--mute:#9a9aab;--acc:#ff4d6d;--acc2:#3de0ff;--nav:64px;
+--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:100%;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+.hide{display:none!important}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;width:100%}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:var(--card);border:1px solid var(--line)}
+h1,h2{font-family:Outfit,sans-serif;margin:0;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ВХОД / РЕГИСТРАЦИЯ ============ -->
+<style>
+#auth{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(24px + var(--st)) 24px calc(24px + var(--sb));overflow-y:auto;
+background:radial-gradient(120% 60% at 0% 0%,#ff4d6d55,transparent 60%),radial-gradient(100% 60% at 100% 100%,#3de0ff44,transparent 60%),var(--bg)}
+.logo{font-family:Outfit;font-weight:800;font-size:52px;letter-spacing:-1px}
+.logo b{color:var(--acc)}
+.tag{color:var(--mute);margin:6px 0 32px}
+.tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;height:44px;border-radius:11px;color:var(--mute);font-weight:600}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+#authForm{display:grid;gap:12px;max-width:420px}
+#authErr{color:var(--acc);font-size:14px;min-height:20px}
+.hint{font-size:13px;color:var(--mute);margin-top:18px;max-width:420px}
+</style>
+<section id="auth" class="hide">
+  <div class="logo">clip<b>z</b></div>
+  <p class="tag">Короткие видео для своих</p>
+  <div class="tabs"><button id="tLogin" class="on">Вход</button><button id="tReg">Регистрация</button></div>
+  <form id="authForm" autocomplete="on">
+    <input id="aName" class="hide" placeholder="Никнейм (латиницей)" autocapitalize="off" autocomplete="username" maxlength="24">
+    <input id="aEmail" type="email" placeholder="Email" autocapitalize="off" autocomplete="email" required>
+    <input id="aPass" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password" minlength="6" required>
+    <div id="authErr"></div>
+    <button class="btn" id="aBtn" type="submit">Войти</button>
+  </form>
+  
+</section>
+
+<!-- ============ ПРИЛОЖЕНИЕ ============ -->
+<style>
+#app{position:fixed;inset:0}
+.view{position:absolute;inset:0;bottom:calc(var(--nav) + var(--sb))}
+/* лента */
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .shade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000c);pointer-events:none}
+.meta{position:absolute;left:16px;right:84px;bottom:20px;text-shadow:0 1px 3px #0008}
+.meta .who{font-weight:700;font-family:Outfit;font-size:18px}
+.meta .cap{font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.side{position:absolute;right:10px;bottom:24px;display:grid;gap:18px;justify-items:center}
+.side button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;text-shadow:0 1px 3px #0009;min-width:56px}
+.side svg{width:36px;height:36px;filter:drop-shadow(0 1px 3px #0008)}
+.side .liked svg{fill:var(--acc);stroke:var(--acc)}
+.side .liked svg{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.mutebadge{position:absolute;top:calc(60px + var(--st));left:50%;transform:translateX(-50%);white-space:nowrap;background:#0008;border-radius:20px;padding:6px 12px;font-size:13px}
+.paused::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:44px solid #fffc;border-top:28px solid transparent;border-bottom:28px solid transparent;transform:translate(-35%,-50%);pointer-events:none}
+.bigheart{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;fill:var(--acc);pointer-events:none;animation:bh .8s forwards}
+@keyframes bh{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:0}}
+.topbar{position:absolute;top:0;left:0;right:0;padding:calc(10px + var(--st)) 16px 10px;display:flex;justify-content:center;gap:20px;z-index:3;pointer-events:none}
+.topbar span{font-weight:700;font-family:Outfit;font-size:18px;text-shadow:0 1px 3px #0008}
+.topbar button{pointer-events:auto;position:absolute;left:12px;top:calc(6px + var(--st));width:44px;height:44px;display:grid;place-items:center}
+.empty{height:100%;display:grid;place-content:center;text-align:center;padding:24px;gap:14px;color:var(--mute)}
+.empty h2{color:var(--ink);font-size:30px}
+/* нижнее меню */
+nav{position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sb));padding-bottom:var(--sb);background:var(--bg);border-top:1px solid var(--line);display:flex;z-index:5}
+nav button{flex:1;display:grid;place-items:center;align-content:center;gap:2px;font-size:12px;color:var(--mute)}
+nav button.on{color:var(--ink)}
+nav svg{width:26px;height:26px}
+nav .plus span{width:52px;height:34px;border-radius:10px;background:linear-gradient(90deg,var(--acc2) 0 12%,var(--ink) 12% 88%,var(--acc) 88%);display:grid;place-items:center;color:var(--bg);font-size:26px;font-weight:700}
+</style>
+<section id="app" class="hide">
+  <div class="view" id="vFeed">
+    <div class="topbar"><button id="refresh" aria-label="Обновить"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button><span>Для вас</span></div>
+    <div id="feed"></div>
+  </div>
+
+<!-- загрузка -->
+<style>
+.page{height:100%;overflow-y:auto;padding:calc(20px + var(--st)) 18px 24px}
+.page h2{font-size:32px;margin-bottom:18px}
+#pick{border:2px dashed var(--line);border-radius:18px;aspect-ratio:9/12;max-height:52vh;width:100%;display:grid;place-items:center;text-align:center;color:var(--mute);overflow:hidden;position:relative;background:var(--card)}
+#pick video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pick b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+#upForm{display:grid;gap:12px;max-width:520px;margin:0 auto}
+#upForm textarea{resize:none;height:84px}
+.prog{height:6px;background:var(--card);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.small{font-size:13px;color:var(--mute)}
+</style>
+  <div class="view hide" id="vUp">
+    <div class="page">
+      <form id="upForm">
+        <h2>Новое видео</h2>
+        <label id="pick"><input id="file" type="file" accept="video/*" class="hide"><div><b>Выбрать видео</b>из галереи или снять сейчас<br>до 50 МБ</div></label>
+        <textarea id="caption" placeholder="Подпись, #хэштеги…" maxlength="300"></textarea>
+        <div class="prog hide" id="prog"><i></i></div>
+        <div class="small" id="upMsg"></div>
+        <button class="btn" id="upBtn" type="submit" disabled>Опубликовать</button>
+      </form>
+    </div>
+  </div>
+
+<!-- профиль -->
+<style>
+.prof{text-align:center;padding-top:10px}
+.ava{width:92px;height:92px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:800 40px Outfit;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.prof h2{font-size:26px}
+.stats{display:flex;justify-content:center;gap:28px;margin:16px 0 20px}
+.stats b{display:block;font:700 22px Outfit}
+.stats span{font-size:13px;color:var(--mute)}
+.pbtns{display:flex;gap:10px;max-width:420px;margin:0 auto 20px}
+.pbtns .btn{height:44px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0 -18px}
+.cell{position:relative;aspect-ratio:9/14;background:var(--card);overflow:hidden}
+.cell video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cell .lk{position:absolute;left:6px;bottom:5px;font-size:13px;font-weight:600;text-shadow:0 1px 3px #000}
+.cell .del{position:absolute;right:4px;top:4px;width:32px;height:32px;border-radius:50%;background:#000a;display:grid;place-items:center;font-size:16px}
+</style>
+  <div class="view hide" id="vMe">
+    <div class="page">
+      <div class="prof">
+        <div class="ava" id="ava"></div>
+        <h2 id="meName"></h2>
+        <div class="stats"><div><b id="stV">0</b><span>видео</span></div><div><b id="stL">0</b><span>лайков</span></div></div>
+        <div class="pbtns"><button class="btn ghost" id="shareApp">Пригласить друзей</button><button class="btn ghost" id="logout">Выйти</button></div>
+      </div>
+      <div class="grid" id="myGrid"></div>
+    </div>
+  </div>
+
+  <nav>
+    <button data-v="vFeed" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Главная</button>
+    <button data-v="vUp" class="plus" aria-label="Добавить видео"><span>+</span></button>
+    <button data-v="vMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Профиль</button>
+  </nav>
+</section>
+
+<!-- комментарии -->
+<style>
+#sheetBg{position:fixed;inset:0;background:#0007;z-index:10}
+#sheet{position:fixed;left:0;right:0;bottom:0;height:68%;background:var(--card);border-radius:20px 20px 0 0;z-index:11;display:flex;flex-direction:column;padding-bottom:var(--sb);transform:translateY(100%);transition:transform .25s}
+#sheet.open{transform:none}
+#sheet header{text-align:center;padding:14px;font-weight:600;border-bottom:1px solid var(--line);position:relative}
+#sheet header button{position:absolute;right:8px;top:4px;width:44px;height:44px;font-size:22px;color:var(--mute)}
+#cList{flex:1;overflow-y:auto;padding:12px 16px;display:grid;gap:16px;align-content:start}
+.cm{display:flex;gap:10px}
+.cm .a{flex:none;width:36px;height:36px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700}
+.cm .n{font-size:13px;color:var(--mute)}
+.cm .t{overflow-wrap:anywhere}
+.cm .x{margin-left:auto;color:var(--mute);font-size:13px;align-self:start;padding:4px}
+#cForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#cForm button{flex:none;width:72px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--sb) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:24px;font-size:14px;font-weight:600;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+#cfg{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center;gap:10px}
+</style>
+<div id="sheetBg" class="hide"></div>
+<div id="sheet">
+  <header><span id="cTitle">Комментарии</span><button id="cClose" aria-label="Закрыть">✕</button></header>
+  <div id="cList"></div>
+  <form id="cForm"><input id="cInput" placeholder="Добавить комментарий…" maxlength="500" autocomplete="off"><button type="submit">Отпр.</button></form>
+</div>
+<div id="toast"></div>
+<div id="cfg" class="hide"><h2>Нужна настройка</h2><p class="small">Откройте файл config.js и вставьте адрес и ключ проекта Supabase (см. инструкцию).</p></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = (t, ms = 2200) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), ms); };
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','') + 'M' : n >= 1e3 ? (n/1e3).toFixed(1).replace('.0','') + 'K' : String(n);
+const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return 'только что'; if (s < 3600) return Math.floor(s/60) + ' мин'; if (s < 86400) return Math.floor(s/3600) + ' ч'; return Math.floor(s/86400) + ' д'; };
+
+const ICON = {
+  heart: '<svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1"><path d="M12 21s-8-5.3-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.7 12 21 12 21z"/></svg>',
+  com: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 22l4.4-2.4c.8.2 1.7.3 2.6.3 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 4v4C7 9 4 13 3 20c2.5-3.5 6-5 11-5v4l7-7.5z"/></svg>'
+};
+
+const CFG = window.CLIPZ_CONFIG || {};
+if (!CFG.url || CFG.url.includes('ВАШ') || !window.supabase) { $('cfg').classList.remove('hide'); throw new Error('config'); }
+const sb = supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'clipz-auth' } });
+
+let me = null, myName = '', liked = new Set(), videos = [], muted = true, openVideo = null, started = false;
+const params = new URLSearchParams(location.search);
+let deepId = params.get('v');
+
+const NATIVE = window.ClipzNative || null;
+const APK = CFG.apkUrl && !CFG.apkUrl.includes('ИМЯ') ? CFG.apkUrl : '';
+
+/* ---------- вход / регистрация ---------- */
+let mode = 'login';
+function setMode(m) {
+  mode = m;
+  $('tLogin').classList.toggle('on', m === 'login');
+  $('tReg').classList.toggle('on', m === 'reg');
+  $('aName').classList.toggle('hide', m !== 'reg');
+  $('aName').required = m === 'reg';
+  $('aBtn').textContent = m === 'reg' ? 'Создать аккаунт' : 'Войти';
+  $('aPass').autocomplete = m === 'reg' ? 'new-password' : 'current-password';
+  $('authErr').textContent = '';
+}
+$('tLogin').onclick = () => setMode('login');
+$('tReg').onclick = () => setMode('reg');
+
+const ERR = {
+  'Invalid login credentials': 'Неверный email или пароль',
+  'User already registered': 'Этот email уже зарегистрирован',
+  'Email not confirmed': 'Email не подтверждён — проверьте почту',
+  'Password should be at least 6 characters': 'Пароль должен быть от 6 символов'
+};
+const errText = e => ERR[e?.message] || e?.message || 'Ошибка, попробуйте ещё раз';
+
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('aEmail').value.trim(), password = $('aPass').value;
+  $('aBtn').disabled = true; $('authErr').textContent = '';
+  try {
+    if (mode === 'reg') {
+      const username = $('aName').value.trim().toLowerCase();
+      if (!/^[a-z0-9_.]{2,24}$/.test(username)) throw new Error('Никнейм: 2–24 символа, латиница, цифры, _ или .');
+      const { data: taken } = await sb.from('profiles').select('id').eq('username', username).maybeSingle();
+      if (taken) throw new Error('Этот никнейм уже занят');
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { username } } });
+      if (error) throw error;
+      if (!data.session) { $('authErr').textContent = 'Аккаунт создан. Подтвердите email по ссылке из письма и войдите.'; setMode('login'); }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    }
+  } catch (err) { $('authErr').textContent = errText(err); }
+  $('aBtn').disabled = false;
+});
+
+sb.auth.onAuthStateChange((_ev, session) => {
+  if (session?.user) { me = session.user; if (!started) start(); }
+  else { me = null; started = false; $('app').classList.add('hide'); $('auth').classList.remove('hide'); }
+});
+
+async function start() {
+  started = true;
+  $('auth').classList.add('hide'); $('app').classList.remove('hide');
+  const { data: p } = await sb.from('profiles').select('username').eq('id', me.id).maybeSingle();
+  myName = p?.username || me.user_metadata?.username || 'user';
+  await loadFeed();
+}
+
+/* ---------- лента ---------- */
+const SEL = 'id,url,path,caption,created_at,user_id,profiles(username),likes(count),comments(count)';
+const norm = v => ({ ...v, name: v.profiles?.username || 'user', lc: v.likes?.[0]?.count || 0, cc: v.comments?.[0]?.count || 0 });
+
+async function loadFeed() {
+  $('feed').innerHTML = '<div class="empty"><p>Загрузка…</p></div>';
+  const [{ data, error }, { data: mine }] = await Promise.all([
+    sb.from('videos').select(SEL).order('created_at', { ascending: false }).limit(60),
+    sb.from('likes').select('video_id').eq('user_id', me.id)
+  ]);
+  if (error) { $('feed').innerHTML = '<div class="empty"><h2>Нет связи</h2><p>' + esc(errText(error)) + '</p></div>'; return; }
+  liked = new Set((mine || []).map(r => r.video_id));
+  videos = (data || []).map(norm);
+  if (deepId) {
+    let i = videos.findIndex(v => v.id === deepId);
+    if (i < 0) { const { data: one } = await sb.from('videos').select(SEL).eq('id', deepId).maybeSingle(); if (one) { videos.unshift(norm(one)); i = 0; } }
+    if (i > 0) videos.unshift(...videos.splice(i, 1));
+    deepId = null; history.replaceState(null, '', location.pathname);
+  }
+  renderFeed();
+}
+
+function slideHTML(v) {
+  return `<div class="slide" data-id="${esc(v.id)}">
+    <video src="${esc(v.url)}" playsinline loop muted preload="metadata"></video>
+    <div class="shade"></div>
+    <div class="meta"><div class="who">@${esc(v.name)}</div><div class="cap">${esc(v.caption)}</div></div>
+    <div class="side">
+      <button class="bLike ${liked.has(v.id) ? 'liked' : ''}" aria-label="Лайк">${ICON.heart}<span>${fmt(v.lc)}</span></button>
+      <button class="bCom" aria-label="Комментарии">${ICON.com}<span>${fmt(v.cc)}</span></button>
+      <button class="bShare" aria-label="Поделиться">${ICON.share}<span>Ссылка</span></button>
+    </div>
+  </div>`;
+}
+
+const io = new IntersectionObserver(ents => {
+  for (const en of ents) {
+    const vid = en.target.querySelector('video');
+    if (en.isIntersecting && en.intersectionRatio > .6) { vid.muted = muted; vid.play().catch(() => {}); en.target.classList.remove('paused'); }
+    else { vid.pause(); }
+  }
+}, { threshold: [0, .6, 1] });
+
+function renderFeed() {
+  io.disconnect();
+  if (!videos.length) {
+    $('feed').innerHTML = '<div class="empty"><h2>Пока пусто</h2><p>Опубликуйте первое видео — нажмите «+» внизу.</p></div>';
+    return;
+  }
+  $('feed').innerHTML = videos.map(slideHTML).join('');
+  $('feed').scrollTop = 0;
+  document.querySelectorAll('#feed .slide').forEach(s => io.observe(s));
+  if (muted) showMuteBadge();
+}
+
+function showMuteBadge() {
+  const first = document.querySelector('#feed .slide');
+  if (first && !first.querySelector('.mutebadge')) first.insertAdjacentHTML('beforeend', '<div class="mutebadge">🔇 Нажмите для звука</div>');
+}
+
+const byId = id => videos.find(v => v.id === id);
+let lastTap = 0;
+$('feed').addEventListener('click', e => {
+  const slide = e.target.closest('.slide'); if (!slide) return;
+  const v = byId(slide.dataset.id);
+  if (e.target.closest('.bLike')) return toggleLike(v, slide);
+  if (e.target.closest('.bCom')) return openComments(v);
+  if (e.target.closest('.bShare')) return shareVideo(v);
+  const vid = slide.querySelector('video');
+  const now = Date.now();
+  if (now - lastTap < 300) { // двойной тап — лайк
+    if (!liked.has(v.id)) toggleLike(v, slide);
+    slide.insertAdjacentHTML('beforeend', '<svg class="bigheart" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.7 12 21 12 21z"/></svg>');
+    setTimeout(() => slide.querySelector('.bigheart')?.remove(), 800);
+    lastTap = 0; return;
+  }
+  lastTap = now;
+  setTimeout(() => {
+    if (lastTap !== now) return;
+    if (muted) { muted = false; document.querySelectorAll('.mutebadge').forEach(b => b.remove()); vid.muted = false; vid.play().catch(() => {}); return; }
+    if (vid.paused) { vid.play().catch(() => {}); slide.classList.remove('paused'); } else { vid.pause(); slide.classList.add('paused'); }
+  }, 300);
+});
+
+async function toggleLike(v, slide) {
+  const btn = slide?.querySelector('.bLike');
+  const on = !liked.has(v.id);
+  on ? liked.add(v.id) : liked.delete(v.id);
+  v.lc += on ? 1 : -1;
+  if (btn) { btn.classList.toggle('liked', on); btn.querySelector('span').textContent = fmt(v.lc); }
+  const { error } = on
+    ? await sb.from('likes').insert({ video_id: v.id, user_id: me.id })
+    : await sb.from('likes').delete().eq('video_id', v.id).eq('user_id', me.id);
+  if (error && error.code !== '23505') {
+    on ? liked.delete(v.id) : liked.add(v.id); v.lc += on ? -1 : 1;
+    if (btn) { btn.classList.toggle('liked', !on); btn.querySelector('span').textContent = fmt(v.lc); }
+    toast('Не получилось: ' + errText(error));
+  }
+}
+
+async function shareText(text) {
+  if (NATIVE) { NATIVE.share(text); return; }
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('Ссылка скопирована'); } catch { toast('Не удалось скопировать'); }
+}
+const appLine = () => APK ? '\n\n📲 Скачать Clipz для Android: ' + APK : '';
+const shareVideo = v => shareText('🎬 Видео от @' + v.name + ' в Clipz' + (v.caption ? ': ' + v.caption : '') + '\n' + v.url + appLine());
+$('shareApp').onclick = () => APK ? shareText('Присоединяйся ко мне в Clipz — короткие видео для своих!' + appLine()) : toast('Ссылка на APK не указана в config.js', 3000);
+
+$('refresh').onclick = () => loadFeed();
+
+/* ---------- комментарии ---------- */
+async function openComments(v) {
+  openVideo = v;
+  $('sheetBg').classList.remove('hide');
+  requestAnimationFrame(() => $('sheet').classList.add('open'));
+  $('cTitle').textContent = 'Комментарии · ' + v.cc;
+  $('cList').innerHTML = '<p class="small">Загрузка…</p>';
+  const { data, error } = await sb.from('comments').select('id,body,created_at,user_id,profiles(username)').eq('video_id', v.id).order('created_at');
+  if (openVideo !== v) return;
+  if (error) { $('cList').innerHTML = '<p class="small">' + esc(errText(error)) + '</p>'; return; }
+  renderComments(data || []);
+}
+function renderComments(list) {
+  $('cList').innerHTML = list.length ? list.map(c => {
+    const n = c.profiles?.username || 'user';
+    return `<div class="cm" data-id="${esc(c.id)}"><div class="a">${esc(n[0].toUpperCase())}</div><div><div class="n">@${esc(n)} · ${ago(c.created_at)}</div><div class="t">${esc(c.body)}</div></div>${c.user_id === me.id ? '<button class="x">удалить</button>' : ''}</div>`;
+  }).join('') : '<p class="small">Комментариев пока нет — будьте первым.</p>';
+  $('cList').scrollTop = 1e6;
+}
+function closeSheet() { $('sheet').classList.remove('open'); $('sheetBg').classList.add('hide'); $('cInput').blur(); openVideo = null; }
+$('cClose').onclick = closeSheet;
+window.clipzBack = () => {
+  if ($('sheet').classList.contains('open')) { closeSheet(); return true; }
+  if ($('app').classList.contains('hide') || !$('vFeed').classList.contains('hide')) return false;
+  go('vFeed'); return true;
+}; $('sheetBg').onclick = closeSheet;
+
+function bumpComments(v, d) {
+  v.cc += d;
+  const s = document.querySelector(`.slide[data-id="${CSS.escape(v.id)}"] .bCom span`);
+  if (s) s.textContent = fmt(v.cc);
+  $('cTitle').textContent = 'Комментарии · ' + v.cc;
+}
+$('cForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = $('cInput').value.trim(), v = openVideo;
+  if (!body || !v) return;
+  $('cInput').value = '';
+  const { error } = await sb.from('comments').insert({ video_id: v.id, user_id: me.id, body });
+  if (error) { $('cInput').value = body; toast(errText(error)); return; }
+  bumpComments(v, 1); openComments(v);
+});
+$('cList').addEventListener('click', async e => {
+  const x = e.target.closest('.x'); if (!x) return;
+  const row = x.closest('.cm'), v = openVideo;
+  const { error } = await sb.from('comments').delete().eq('id', row.dataset.id);
+  if (error) return toast(errText(error));
+  row.remove(); bumpComments(v, -1);
+});
+
+/* ---------- навигация ---------- */
+function go(view) {
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('hide', el.id !== view));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  if (view !== 'vFeed') document.querySelectorAll('#feed video').forEach(v => v.pause());
+  else { const s = [...document.querySelectorAll('#feed .slide')].find(s => { const r = s.getBoundingClientRect(); return r.top >= -5 && r.top < innerHeight / 2; }); s?.querySelector('video').play().catch(() => {}); }
+  if (view === 'vMe') loadMe();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.v));
+
+/* ---------- загрузка видео ---------- */
+let picked = null;
+$('file').addEventListener('change', () => {
+  const f = $('file').files[0]; if (!f) return;
+  if (f.size > 50 * 1024 * 1024) { toast('Видео больше 50 МБ — выберите покороче', 3000); $('file').value = ''; return; }
+  picked = f;
+  $('pick').querySelector('video')?.remove();
+  const pv = document.createElement('video');
+  pv.src = URL.createObjectURL(f); pv.muted = true; pv.playsInline = true; pv.loop = true; pv.autoplay = true;
+  $('pick').appendChild(pv);
+  $('upBtn').disabled = false;
+  $('upMsg').textContent = (f.size / 1048576).toFixed(1) + ' МБ';
+});
+
+$('upForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!picked) return;
+  $('upBtn').disabled = true; $('prog').classList.remove('hide');
+  const bar = $('prog').firstElementChild; let p = 5; bar.style.width = '5%';
+  const tick = setInterval(() => { p = Math.min(90, p + (90 - p) * .06); bar.style.width = p + '%'; }, 300);
+  $('upMsg').textContent = 'Загружаем… не закрывайте приложение';
+  try {
+    const type = picked.type || 'video/mp4';
+    const ext = ({ 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'video/3gpp': '3gp', 'video/x-m4v': 'm4v' })[type] || 'mp4';
+    const path = `${me.id}/${Date.now()}.${ext}`;
+    const { error: upErr } = await sb.storage.from('videos').upload(path, picked, { contentType: type, upsert: false });
+    if (upErr) throw upErr;
+    const url = sb.storage.from('videos').getPublicUrl(path).data.publicUrl;
+    const { error } = await sb.from('videos').insert({ user_id: me.id, url, path, caption: $('caption').value.trim() });
+    if (error) throw error;
+    bar.style.width = '100%';
+    toast('Видео опубликовано!');
+    resetUpload();
+    go('vFeed'); loadFeed();
+  } catch (err) {
+    $('upMsg').textContent = 'Ошибка: ' + errText(err);
+    $('upBtn').disabled = false;
+  }
+  clearInterval(tick); $('prog').classList.add('hide'); bar.style.width = '0';
+});
+function resetUpload() {
+  picked = null; $('file').value = ''; $('caption').value = ''; $('upMsg').textContent = '';
+  $('pick').querySelector('video')?.remove(); $('upBtn').disabled = true;
+}
+
+/* ---------- профиль ---------- */
+let myVideos = [];
+async function loadMe() {
+  $('meName').textContent = '@' + myName;
+  $('ava').textContent = myName[0]?.toUpperCase() || '?';
+  const { data } = await sb.from('videos').select(SEL).eq('user_id', me.id).order('created_at', { ascending: false });
+  myVideos = (data || []).map(norm);
+  $('stV').textContent = myVideos.length;
+  $('stL').textContent = fmt(myVideos.reduce((a, v) => a + v.lc, 0));
+  $('myGrid').innerHTML = myVideos.map(v => `<div class="cell" data-id="${esc(v.id)}"><video src="${esc(v.url)}#t=0.1" muted playsinline preload="metadata"></video><span class="lk">♥ ${fmt(v.lc)}</span><button class="del" aria-label="Удалить">🗑</button></div>`).join('')
+    || '<p class="small" style="grid-column:1/-1;text-align:center;padding:20px">У вас пока нет видео</p>';
+}
+let delArm = null;
+$('myGrid').addEventListener('click', async e => {
+  const cell = e.target.closest('.cell'); if (!cell) return;
+  const v = myVideos.find(x => x.id === cell.dataset.id);
+  if (e.target.closest('.del')) {
+    if (delArm !== v.id) { delArm = v.id; toast('Нажмите 🗑 ещё раз, чтобы удалить'); setTimeout(() => delArm = null, 3000); return; }
+    delArm = null;
+    await sb.storage.from('videos').remove([v.path]);
+    const { error } = await sb.from('videos').delete().eq('id', v.id);
+    if (error) return toast(errText(error));
+    videos = videos.filter(x => x.id !== v.id); renderFeed();
+    toast('Видео удалено'); loadMe(); return;
+  }
+  videos = [v, ...videos.filter(x => x.id !== v.id)];
+  go('vFeed'); renderFeed();
+});
+$('logout').onclick = async () => { await sb.auth.signOut(); };
+
+/* ---------- первый запуск ---------- */
+sb.auth.getSession().then(({ data }) => { if (!data.session) { $('auth').classList.remove('hide'); } });
+}
+</script>
+</body>
+</html>

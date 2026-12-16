@@ -1,0 +1,49 @@
+name: Собрать APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Ключ подписи
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            echo "$SIGNING_KEY" | base64 -d > app/release.jks
+            echo "Подпись: постоянный ключ"
+          else
+            echo "::warning::Секрет SIGNING_KEY не добавлен — обновления не будут ставиться поверх старой версии"
+          fi
+
+      - name: Сборка
+        run: gradle assembleRelease --no-daemon
+
+      - run: cp app/build/outputs/apk/release/app-release.apk Clipz.apk
+
+      - name: Публикация
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Clipz 1.0.${{ github.run_number }}
+          body: "Скачайте Clipz.apk и установите на Android."
+          files: Clipz.apk
+          make_latest: true
