@@ -605,7 +605,7 @@ async function shareText(text) {
 }
 const links = () => (WEB ? '\n\n📱 iPhone: ' + WEB + '\n(Safari → Поделиться → На экран «Домой»)' : '') + (APK ? '\n\n🤖 Android: ' + APK : '');
 const shareVideo = v => shareText('🎬 Видео от @' + v.name + ' в Clipz' + (v.caption ? ': ' + v.caption : '') + '\n' + (WEB ? WEB + '?v=' + encodeURIComponent(v.id) : trimOf(v.url).base) + (APK ? '\n\n🤖 Android-приложение: ' + APK : ''));
-const invite = () => shareText('Присоединяйся ко мне в Clipz — короткие видео для своих! Мой ник: @' + nameOf(me.id) + links());
+const invite = () => shareText('Присоединяйся ко мне в Clipz — короткие видео для своих! Мой ник: @' + nameOf(me.id) + (CFG.siteUrl ? '\n\nСкачать для Android и iPhone: ' + CFG.siteUrl : links()));
 $('refresh').onclick = () => loadFeed();
 
 /* ---------- комментарии ---------- */
