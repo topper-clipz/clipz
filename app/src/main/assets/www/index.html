@@ -269,7 +269,7 @@ async function start() {
 }
 
 /* ---------- лента ---------- */
-const SEL = 'id,url,path,caption,created_at,user_id,profiles(username),likes(count),comments(count)';
+const SEL = 'id,url,path,caption,created_at,user_id,profiles!videos_user_id_fkey(username),likes(count),comments(count)';
 const norm = v => ({ ...v, name: v.profiles?.username || 'user', lc: v.likes?.[0]?.count || 0, cc: v.comments?.[0]?.count || 0 });
 
 async function loadFeed() {
@@ -386,7 +386,7 @@ async function openComments(v) {
   requestAnimationFrame(() => $('sheet').classList.add('open'));
   $('cTitle').textContent = 'Комментарии · ' + v.cc;
   $('cList').innerHTML = '<p class="small">Загрузка…</p>';
-  const { data, error } = await sb.from('comments').select('id,body,created_at,user_id,profiles(username)').eq('video_id', v.id).order('created_at');
+  const { data, error } = await sb.from('comments').select('id,body,created_at,user_id,profiles!comments_user_id_fkey(username)').eq('video_id', v.id).order('created_at');
   if (openVideo !== v) return;
   if (error) { $('cList').innerHTML = '<p class="small">' + esc(errText(error)) + '</p>'; return; }
   renderComments(data || []);
