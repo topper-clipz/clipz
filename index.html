@@ -52,24 +52,22 @@ background:radial-gradient(120% 60% at 0% 0%,#ff4d6d55,transparent 60%),radial-g
 .tabs button.on{background:var(--ink);color:var(--bg)}
 #authForm{display:grid;gap:12px}
 #authErr{color:var(--acc);font-size:14px;min-height:20px}
-.langs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px auto 0}
-.langs button{height:34px;padding:0 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}
-.langs button.on{color:var(--ink);border-color:var(--acc)}
 .hint{font-size:13px;color:var(--mute);margin-top:18px}
+.incog{margin-top:12px;color:var(--ink)}
 </style>
 <section id="auth" class="hide">
   <div class="brand"><svg class="appicon" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#17171f"/><path d="M37 27v46l37-23z" fill="#ff4d6d" transform="translate(-4 0)"/><path d="M37 27v46l37-23z" fill="#3de0ff" transform="translate(4 0)"/><path d="M37 27v46l37-23z" fill="#f5f5f7"/></svg><div class="logo">Clipz</div></div>
-  <p class="tag" data-t="Короткие видео для своих">Короткие видео для своих</p>
-  <div class="tabs"><button id="tLogin" class="on" data-t="Вход">Вход</button><button id="tReg" data-t="Регистрация">Регистрация</button></div>
+  <p class="tag">Короткие видео для своих</p>
+  <div class="tabs"><button id="tLogin" class="on">Вход</button><button id="tReg">Регистрация</button></div>
   <form id="authForm" autocomplete="on">
-    <input id="aName" class="hide" placeholder="Никнейм (латиницей)" data-tp="Никнейм (латиницей)" autocapitalize="off" autocomplete="username" maxlength="24">
+    <input id="aName" class="hide" placeholder="Никнейм (латиницей)" autocapitalize="off" autocomplete="username" maxlength="24">
     <input id="aEmail" type="email" placeholder="Email" autocapitalize="off" autocomplete="email" required>
-    <input id="aPass" type="password" placeholder="Пароль (от 6 символов)" data-tp="Пароль (от 6 символов)" autocomplete="current-password" minlength="6" required>
+    <input id="aPass" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password" minlength="6" required>
     <div id="authErr"></div>
     <button class="btn" id="aBtn" type="submit">Войти</button>
   </form>
+  <button class="btn ghost incog" id="guestBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 10 7 4h10l2 6H5zm-3 1h20v1.5H2zM7 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm10 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-7 2.3h4v1.4h-4z"/></svg>Инкогнито — только смотреть</button>
   <p class="hint" id="installHint"></p>
-  <div class="langs"></div>
 </section>
 
 <!-- ============ ПРИЛОЖЕНИЕ ============ -->
@@ -96,10 +94,6 @@ background:radial-gradient(120% 60% at 0% 0%,#ff4d6d55,transparent 60%),radial-g
 .side svg{width:36px;height:36px;filter:drop-shadow(0 1px 3px #0008)}
 .side .liked svg{fill:var(--acc);stroke:var(--acc);animation:pop .3s}
 @keyframes pop{50%{transform:scale(1.3)}}
-.side .reposted svg{stroke:#ffc83d;animation:pop .3s}
-.meta .rp{display:inline-block;font-size:13px;font-weight:600;background:#0007;border-radius:12px;padding:3px 10px;margin-bottom:6px;cursor:pointer}
-.snow{display:inline-block;margin-left:6px;font:700 14px Inter,sans-serif;color:#9fe3ff;white-space:nowrap;cursor:pointer;vertical-align:1px}
-.snow.risk{opacity:.6}
 .bAva{position:relative;margin-bottom:8px}
 .bAva .av{width:50px;height:50px;border:2px solid #fff;font-size:20px}
 .fplus{position:absolute;left:50%;bottom:-10px;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:700 17px/22px Inter;font-style:normal;text-align:center}
@@ -117,14 +111,21 @@ nav button{position:relative;flex:1;display:grid;place-items:center;align-conten
 nav button.on{color:var(--ink)}
 nav svg{width:25px;height:25px}
 nav .plus span{width:50px;height:34px;border-radius:10px;background:linear-gradient(90deg,var(--acc) 0 12%,var(--ink) 12% 88%,var(--acc2) 88%);display:grid;place-items:center;color:var(--bg);font-size:26px;font-weight:700}
+#app.guest nav button:not([data-v=vFeed]),#app.guest .topbar .ft[data-m=subs],#app.guest .side,#navLogin{display:none}
+#app.guest #navLogin{display:grid}
+#app.guest .meta{right:16px}
+.gbadge{display:none;position:absolute;right:12px;top:calc(10px + var(--st));z-index:4;align-items:center;gap:6px;background:#000a;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:600}
+#app.guest .gbadge{display:flex}
+#navLogin span{background:var(--acc);color:#fff;border-radius:10px;padding:7px 16px;font-size:14px;font-weight:600}
 .badge{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:#fff;font:700 11px/18px Inter;font-style:normal}
 </style>
 <section id="app" class="hide">
   <div class="view" id="vFeed">
     <div class="topbar">
-      <button id="refresh" aria-label="Обновить" data-ta="Обновить"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
-      <button class="ft" data-m="fr" data-t="Друзья">Друзья</button><button class="ft" data-m="subs" data-t="Подписки">Подписки</button><button class="ft on" data-m="fy" data-t="Для вас">Для вас</button>
+      <button id="refresh" aria-label="Обновить"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+      <button class="ft" data-m="subs">Подписки</button><button class="ft on" data-m="fy">Для вас</button>
     </div>
+    <div class="gbadge"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 10 7 4h10l2 6H5zm-3 1h20v1.5H2zM7 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm10 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-7 2.3h4v1.4h-4z"/></svg>Инкогнито</div>
     <div id="feed"></div>
   </div>
 
@@ -141,8 +142,8 @@ nav .plus span{width:50px;height:34px;border-radius:10px;background:linear-gradi
 </style>
   <div class="view hide" id="vFriends">
     <div class="page">
-      <h2 data-t="Друзья">Друзья</h2>
-      <input id="fSearch" type="search" placeholder="Найти по никнейму" data-tp="Найти по никнейму" autocapitalize="off" autocomplete="off">
+      <h2>Друзья</h2>
+      <input id="fSearch" type="search" placeholder="Найти по никнейму" autocapitalize="off" autocomplete="off">
       <div id="fResults"></div>
       <div id="fLists"></div>
     </div>
@@ -170,17 +171,17 @@ nav .plus span{width:50px;height:34px;border-radius:10px;background:linear-gradi
   <div class="view hide" id="vUp">
     <div class="page">
       <form id="upForm">
-        <h2 data-t="Новое видео">Новое видео</h2>
-        <label id="pick"><input id="file" type="file" accept="video/*" class="hide"><div><b data-t="Выбрать видео">Выбрать видео</b><span data-t="из галереи или снять сейчас">из галереи или снять сейчас</span><br><span data-t="до 50 МБ">до 50 МБ</span></div></label>
+        <h2>Новое видео</h2>
+        <label id="pick"><input id="file" type="file" accept="video/*" class="hide"><div><b>Выбрать видео</b>из галереи или снять сейчас<br>до 50 МБ</div></label>
         <div id="trim" class="hide">
           <div class="tline" id="tline"><canvas id="tthumbs"></canvas><div class="tsel" id="tsel"></div><i class="tph" id="tph"></i></div>
           <div class="tinfo"><span id="tRange">0:00 – 0:00</span><b id="tLen"></b></div>
-          <div class="small" data-t="Потяните края рамки, чтобы обрезать видео">Потяните края рамки, чтобы обрезать видео</div>
+          <div class="small">Потяните края рамки, чтобы обрезать видео</div>
         </div>
-        <textarea id="caption" placeholder="Подпись, #хэштеги…" data-tp="Подпись, #хэштеги…" maxlength="300"></textarea>
+        <textarea id="caption" placeholder="Подпись, #хэштеги…" maxlength="300"></textarea>
         <div class="prog hide" id="prog"><i></i></div>
         <div class="small" id="upMsg"></div>
-        <button class="btn" id="upBtn" type="submit" disabled data-t="Опубликовать">Опубликовать</button>
+        <button class="btn" id="upBtn" type="submit" disabled>Опубликовать</button>
       </form>
     </div>
   </div>
@@ -196,7 +197,7 @@ nav .plus span{width:50px;height:34px;border-radius:10px;background:linear-gradi
 </style>
   <div class="view hide" id="vChats">
     <div class="page">
-      <h2 data-t="Сообщения">Сообщения</h2>
+      <h2>Сообщения</h2>
       <div id="chatList"></div>
     </div>
   </div>
@@ -218,16 +219,11 @@ nav .plus span{width:50px;height:34px;border-radius:10px;background:linear-gradi
 .cell video{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cell .lk{position:absolute;left:6px;bottom:5px;font-size:13px;font-weight:600;text-shadow:0 1px 3px #000}
 .cell .del{position:absolute;right:4px;top:4px;width:32px;height:32px;border-radius:50%;background:#000a;display:grid;place-items:center}
-.ptabs{display:flex;margin:0 -18px;border-bottom:1px solid var(--line)}
-.ptabs button{flex:1;height:44px;color:var(--mute);font-weight:600;border-bottom:2px solid transparent}
-.ptabs button.on{color:var(--ink);border-color:var(--ink)}
-.cell .au{position:absolute;left:6px;top:5px;right:6px;font-size:12px;font-weight:600;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.streakline{color:#9fe3ff;font-weight:600;font-size:14px;margin-top:6px}
 .backbar{position:sticky;top:calc(-20px - var(--st));margin:calc(-20px - var(--st)) -18px 8px;padding:calc(8px + var(--st)) 8px 8px;background:var(--bg);display:flex;align-items:center;gap:6px;z-index:2}
 .backbtn{width:44px;height:44px;display:grid;place-items:center;font-size:28px;line-height:1}
 </style>
   <div class="view hide" id="vMe"><div class="page" id="meBox"></div></div>
-  <div class="view hide" id="vUser"><div class="page"><div class="backbar"><button class="backbtn" data-back aria-label="Назад" data-ta="Назад">‹</button><b id="uTitle"></b></div><div id="userBox"></div></div></div>
+  <div class="view hide" id="vUser"><div class="page"><div class="backbar"><button class="backbtn" data-back aria-label="Назад">‹</button><b id="uTitle"></b></div><div id="userBox"></div></div></div>
 
 <!-- переписка -->
 <style>
@@ -245,18 +241,19 @@ nav .plus span{width:50px;height:34px;border-radius:10px;background:linear-gradi
 #msgForm button:disabled{opacity:.4}
 </style>
   <div class="view full hide" id="vChat">
-    <div class="chead"><button class="backbtn" data-back aria-label="Назад" data-ta="Назад">‹</button><span id="chAva"></span><b id="chName"></b></div>
+    <div class="chead"><button class="backbtn" data-back aria-label="Назад">‹</button><span id="chAva"></span><b id="chName"></b></div>
     <div id="msgs"></div>
-    <div class="small hide" id="chNote" style="text-align:center;padding:8px" data-t="Писать можно только друзьям">Писать можно только друзьям</div>
-    <form id="msgForm"><input id="msgIn" placeholder="Сообщение…" data-tp="Сообщение…" maxlength="2000" autocomplete="off"><button type="submit" aria-label="Отправить" data-ta="Отправить"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button></form>
+    <div class="small hide" id="chNote" style="text-align:center;padding:8px">Писать можно только друзьям</div>
+    <form id="msgForm"><input id="msgIn" placeholder="Сообщение…" maxlength="2000" autocomplete="off"><button type="submit" aria-label="Отправить"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button></form>
   </div>
 
   <nav>
-    <button data-v="vFeed" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg><span data-t="Главная">Главная</span></button>
-    <button data-v="vFriends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2.2.6 3.5 2.3 3.5 5.2"/></svg><span data-t="Друзья">Друзья</span><i class="badge hide" id="bFr"></i></button>
-    <button data-v="vUp" class="plus" aria-label="Добавить видео" data-ta="Добавить видео"><span>+</span></button>
-    <button data-v="vChats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="Сообщения">Сообщения</span><i class="badge hide" id="bMsg"></i></button>
-    <button data-v="vMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-t="Профиль">Профиль</span></button>
+    <button data-v="vFeed" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Главная</button>
+    <button data-v="vFriends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2.2.6 3.5 2.3 3.5 5.2"/></svg>Друзья<i class="badge hide" id="bFr"></i></button>
+    <button data-v="vUp" class="plus" aria-label="Добавить видео"><span>+</span></button>
+    <button data-v="vChats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Сообщения<i class="badge hide" id="bMsg"></i></button>
+    <button id="navLogin" aria-label="Войти"><span>Войти</span></button>
+    <button data-v="vMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Профиль</button>
   </nav>
 </section>
 
@@ -280,9 +277,9 @@ nav .plus span{width:50px;height:34px;border-radius:10px;background:linear-gradi
 </style>
 <div id="sheetBg" class="hide"></div>
 <div id="sheet">
-  <header><span id="cTitle">Комментарии</span><button id="cClose" aria-label="Закрыть" data-ta="Закрыть">✕</button></header>
+  <header><span id="cTitle">Комментарии</span><button id="cClose" aria-label="Закрыть">✕</button></header>
   <div id="cList"></div>
-  <form id="cForm"><input id="cInput" placeholder="Добавить комментарий…" data-tp="Добавить комментарий…" maxlength="500" autocomplete="off"><button type="submit" data-t="Отпр.">Отпр.</button></form>
+  <form id="cForm"><input id="cInput" placeholder="Добавить комментарий…" maxlength="500" autocomplete="off"><button type="submit">Отпр.</button></form>
 </div>
 <input id="avaFile" type="file" accept="image/*" class="hide">
 <div id="toast"></div>
@@ -296,171 +293,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast = (t, ms = 2200) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), ms); };
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','') + 'M' : n >= 1e3 ? (n/1e3).toFixed(1).replace('.0','') + 'K' : String(n);
-const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return t('только что'); if (s < 3600) return t('{0} мин', Math.floor(s/60)); if (s < 86400) return t('{0} ч', Math.floor(s/3600)); return t('{0} д', Math.floor(s/86400)); };
-const hhmm = d => new Date(d).toLocaleTimeString(LANG === 'en' ? 'en-GB' : LANG === 'uk' ? 'uk-UA' : 'ru-RU', { hour: '2-digit', minute: '2-digit' });
+const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return 'только что'; if (s < 3600) return Math.floor(s/60) + ' мин'; if (s < 86400) return Math.floor(s/3600) + ' ч'; return Math.floor(s/86400) + ' д'; };
+const hhmm = d => new Date(d).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 const mmss = t => { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-
-/* ---------- языки ---------- */
-const I18N = {
-  "Короткие видео для своих": ["Короткі відео для своїх", "Short videos for your crew"],
-  "Вход": ["Вхід", "Log in"],
-  "Регистрация": ["Реєстрація", "Sign up"],
-  "Никнейм (латиницей)": ["Нікнейм (латиницею)", "Username (Latin letters)"],
-  "Пароль (от 6 символов)": ["Пароль (від 6 символів)", "Password (6+ characters)"],
-  "Войти": ["Увійти", "Log in"],
-  "Создать аккаунт": ["Створити акаунт", "Create account"],
-  "Обновить": ["Оновити", "Refresh"],
-  "Друзья": ["Друзі", "Friends"],
-  "Подписки": ["Підписки", "Following"],
-  "Для вас": ["Для вас", "For You"],
-  "Найти по никнейму": ["Знайти за нікнеймом", "Search by username"],
-  "Новое видео": ["Нове відео", "New video"],
-  "Выбрать видео": ["Вибрати відео", "Choose a video"],
-  "из галереи или снять сейчас": ["з галереї або зняти зараз", "from your gallery or record now"],
-  "до 50 МБ": ["до 50 МБ", "up to 50 MB"],
-  "Потяните края рамки, чтобы обрезать видео": ["Потягніть краї рамки, щоб обрізати відео", "Drag the frame edges to trim the video"],
-  "Подпись, #хэштеги…": ["Підпис, #хештеги…", "Caption, #hashtags…"],
-  "Опубликовать": ["Опублікувати", "Post"],
-  "Сообщения": ["Повідомлення", "Messages"],
-  "Назад": ["Назад", "Back"],
-  "Писать можно только друзьям": ["Писати можна лише друзям", "You can only message friends"],
-  "Сообщение…": ["Повідомлення…", "Message…"],
-  "Отправить": ["Надіслати", "Send"],
-  "Главная": ["Головна", "Home"],
-  "Добавить видео": ["Додати відео", "Add video"],
-  "Профиль": ["Профіль", "Profile"],
-  "Комментарии": ["Коментарі", "Comments"],
-  "Закрыть": ["Закрити", "Close"],
-  "Добавить комментарий…": ["Додати коментар…", "Add a comment…"],
-  "Отпр.": ["Надісл.", "Send"],
-  "только что": ["щойно", "just now"],
-  "{0} мин": ["{0} хв", "{0}m"],
-  "{0} ч": ["{0} год", "{0}h"],
-  "{0} д": ["{0} д", "{0}d"],
-  "Чтобы установить как приложение: Safari → кнопка «Поделиться» → «На экран „Домой“».": ["Щоб встановити як застосунок: Safari → кнопка «Поділитися» → «На початковий екран».", "To install as an app: Safari → Share → “Add to Home Screen”."],
-  "Чтобы установить как приложение: меню браузера ⋮ → «Установить приложение».": ["Щоб встановити як застосунок: меню браузера ⋮ → «Встановити застосунок».", "To install as an app: browser menu ⋮ → “Install app”."],
-  "Неверный email или пароль": ["Невірний email або пароль", "Wrong email or password"],
-  "Этот email уже зарегистрирован": ["Цей email уже зареєстровано", "This email is already registered"],
-  "Email не подтверждён — проверьте почту": ["Email не підтверджено — перевірте пошту", "Email not confirmed — check your inbox"],
-  "Пароль должен быть от 6 символов": ["Пароль має бути від 6 символів", "Password must be at least 6 characters"],
-  "Нет доступа": ["Немає доступу", "Access denied"],
-  "Ошибка, попробуйте ещё раз": ["Помилка, спробуйте ще раз", "Something went wrong, try again"],
-  "Никнейм: 2–24 символа, латиница, цифры, _ или .": ["Нікнейм: 2–24 символи, латиниця, цифри, _ або .", "Username: 2–24 characters, Latin letters, digits, _ or ."],
-  "Этот никнейм уже занят": ["Цей нікнейм уже зайнятий", "This username is taken"],
-  "Аккаунт создан. Подтвердите email по ссылке из письма и войдите.": ["Акаунт створено. Підтвердіть email за посиланням з листа й увійдіть.", "Account created. Confirm your email using the link we sent, then log in."],
-  "Вы подписались на @{0}": ["Ви підписалися на @{0}", "You followed @{0}"],
-  "❄️ {0} подряд! Пишите друг другу каждый день, чтобы снежинка не растаяла": ["❄️ {0} поспіль! Пишіть одне одному щодня, щоб сніжинка не розтанула", "❄️ {0} in a row! Message each other every day so the snowflake doesn’t melt"],
-  "⏳ Снежинка растает в полночь — напишите друг другу сегодня": ["⏳ Сніжинка розтане опівночі — напишіть одне одному сьогодні", "⏳ The snowflake melts at midnight — message each other today"],
-  "Добавить в друзья": ["Додати в друзі", "Add friend"],
-  "Друзья ✓": ["Друзі ✓", "Friends ✓"],
-  "Заявка отправлена": ["Заявку надіслано", "Request sent"],
-  "Принять заявку": ["Прийняти заявку", "Accept request"],
-  "Заявка отправлена @{0}": ["Заявку надіслано @{0}", "Request sent to @{0}"],
-  "Теперь вы друзья с @{0}": ["Тепер ви друзі з @{0}", "You and @{0} are now friends"],
-  "Заявка отменена": ["Заявку скасовано", "Request cancelled"],
-  "Нажмите ещё раз, чтобы удалить из друзей": ["Натисніть ще раз, щоб видалити з друзів", "Tap again to unfriend"],
-  "Удалён из друзей": ["Видалено з друзів", "Unfriended"],
-  "Загрузка…": ["Завантаження…", "Loading…"],
-  "Нет друзей": ["Немає друзів", "No friends yet"],
-  "Добавьте друзей во вкладке «Друзья» — здесь появятся их видео и репосты.": ["Додайте друзів у вкладці «Друзі» — тут з’являться їхні відео та репости.", "Add friends in the Friends tab — their videos and reposts will show up here."],
-  "Нет подписок": ["Немає підписок", "You don’t follow anyone yet"],
-  "Нажмите «+» на аватарке автора в ленте или «Подписаться» в его профиле.": ["Натисніть «+» на аватарці автора в стрічці або «Підписатися» в його профілі.", "Tap “+” on a creator’s avatar in the feed, or “Follow” on their profile."],
-  "Нет связи": ["Немає зв’язку", "No connection"],
-  "{0} сделал(а) репост": ["{0} зробив(ла) репост", "{0} reposted"],
-  "{0} и ещё {1} сделали репост": ["{0} та ще {1} зробили репост", "{0} and {1} more reposted"],
-  "Профиль автора": ["Профіль автора", "Creator’s profile"],
-  "Лайк": ["Лайк", "Like"],
-  "Репост": ["Репост", "Repost"],
-  "Поделиться": ["Поділитися", "Share"],
-  "Ссылка": ["Посилання", "Link"],
-  "Пока пусто": ["Поки порожньо", "Nothing here yet"],
-  "Опубликуйте первое видео — нажмите «+» внизу.": ["Опублікуйте перше відео — натисніть «+» унизу.", "Post the first video — tap “+” below."],
-  "🔇 Нажмите для звука": ["🔇 Натисніть для звуку", "🔇 Tap for sound"],
-  "Не получилось: {0}": ["Не вийшло: {0}", "Didn’t work: {0}"],
-  "🔁 Репост! Друзья увидят видео в ленте «Друзья»": ["🔁 Репост! Друзі побачать відео в стрічці «Друзі»", "🔁 Reposted! Your friends will see it in their Friends feed"],
-  "Репост убран": ["Репост прибрано", "Repost removed"],
-  "Скопировано": ["Скопійовано", "Copied"],
-  "Не удалось скопировать": ["Не вдалося скопіювати", "Couldn’t copy"],
-  "(Safari → Поделиться → На экран «Домой»)": ["(Safari → Поділитися → На початковий екран)", "(Safari → Share → Add to Home Screen)"],
-  "🎬 Видео от @{0} в Clipz": ["🎬 Відео від @{0} у Clipz", "🎬 Video by @{0} on Clipz"],
-  "Android-приложение": ["Android-застосунок", "Android app"],
-  "Присоединяйся ко мне в Clipz — короткие видео для своих! Мой ник: @{0}": ["Приєднуйся до мене в Clipz — короткі відео для своїх! Мій нік: @{0}", "Join me on Clipz — short videos for your crew! My username: @{0}"],
-  "Скачать для Android и iPhone:": ["Завантажити для Android та iPhone:", "Download for Android and iPhone:"],
-  "удалить": ["видалити", "delete"],
-  "Комментариев пока нет — будьте первым.": ["Коментарів поки немає — будьте першим.", "No comments yet — be the first."],
-  "Пригласить друзей": ["Запросити друзів", "Invite friends"],
-  "Выйти": ["Вийти", "Log out"],
-  "Вы подписаны": ["Ви підписані", "Following"],
-  "Подписаться": ["Підписатися", "Follow"],
-  "Написать": ["Написати", "Message"],
-  "Сменить фото": ["Змінити фото", "Change photo"],
-  "❄️ {0} подряд общаетесь": ["❄️ {0} поспіль спілкуєтеся", "❄️ {0} chatting in a row"],
-  "⏳ напишите сегодня": ["⏳ напишіть сьогодні", "⏳ message today"],
-  "подписчиков": ["підписників", "followers"],
-  "подписок": ["підписок", "following"],
-  "лайков": ["лайків", "likes"],
-  "Видео": ["Відео", "Videos"],
-  "Репосты": ["Репости", "Reposts"],
-  "Репостов пока нет": ["Репостів поки немає", "No reposts yet"],
-  "У вас пока нет видео": ["У вас поки немає відео", "You have no videos yet"],
-  "Видео пока нет": ["Відео поки немає", "No videos yet"],
-  "Нажмите ещё раз, чтобы удалить видео": ["Натисніть ще раз, щоб видалити відео", "Tap again to delete the video"],
-  "Удалить": ["Видалити", "Delete"],
-  "Видео удалено": ["Відео видалено", "Video deleted"],
-  "Не удалось обработать фото": ["Не вдалося обробити фото", "Couldn’t process the photo"],
-  "Не удалось открыть фото": ["Не вдалося відкрити фото", "Couldn’t open the photo"],
-  "Загружаем фото…": ["Завантажуємо фото…", "Uploading photo…"],
-  "Фото профиля обновлено": ["Фото профілю оновлено", "Profile photo updated"],
-  "Ошибка: {0}": ["Помилка: {0}", "Error: {0}"],
-  "Заявки в друзья": ["Заявки в друзі", "Friend requests"],
-  "хочет дружить": ["хоче дружити", "wants to be friends"],
-  "Принять": ["Прийняти", "Accept"],
-  "Мои друзья": ["Мої друзі", "My friends"],
-  "Найдите друзей по никнейму в поиске выше или пригласите их по ссылке.": ["Знайдіть друзів за нікнеймом у пошуку вище або запросіть їх за посиланням.", "Find friends by username in the search above, or invite them with a link."],
-  "Отправленные заявки": ["Надіслані заявки", "Sent requests"],
-  "ждём ответа": ["чекаємо відповіді", "waiting for reply"],
-  "Отменить": ["Скасувати", "Cancel"],
-  "Результаты поиска": ["Результати пошуку", "Search results"],
-  "вы подписаны": ["ви підписані", "following"],
-  "Никого не нашли": ["Нікого не знайшли", "No one found"],
-  "Вы": ["Ви", "You"],
-  "Напишите первым": ["Напишіть першим", "Say hi first"],
-  "Пока нет переписок. Добавьте друзей во вкладке «Друзья» — и сможете переписываться.": ["Поки немає листувань. Додайте друзів у вкладці «Друзі» — і зможете листуватися.", "No chats yet. Add friends in the Friends tab to start chatting."],
-  "Сообщений пока нет. Напишите первым!": ["Повідомлень поки немає. Напишіть першим!", "No messages yet. Say hi!"],
-  "❄️ Серия {0} — так держать!": ["❄️ Серія {0} — так тримати!", "❄️ {0} streak — keep it up!"],
-  "👋 @{0} хочет дружить": ["👋 @{0} хоче дружити", "👋 @{0} wants to be friends"],
-  "🎉 @{0} принял(а) заявку": ["🎉 @{0} прийняв(ла) заявку", "🎉 @{0} accepted your request"],
-  "Видео больше 50 МБ — выберите покороче": ["Відео більше 50 МБ — виберіть коротше", "The video is over 50 MB — pick a shorter one"],
-  "{0} МБ": ["{0} МБ", "{0} MB"],
-  "Загружаем… не закрывайте приложение": ["Завантажуємо… не закривайте застосунок", "Uploading… keep the app open"],
-  "Видео опубликовано!": ["Відео опубліковано!", "Video posted!"],
-  "{0} сек": ["{0} с", "{0} s"]
-}
-;
-const LANGS = { ru: 'Русский', uk: 'Українська', en: 'English' };
-let LANG = (() => {
-  try { const s = localStorage.getItem('clipz-lang'); if (LANGS[s]) return s; } catch {}
-  const n = (navigator.language || '').toLowerCase();
-  return n.startsWith('uk') ? 'uk' : n.startsWith('en') ? 'en' : 'ru';
-})();
-const t = (k, ...a) => (LANG === 'ru' ? k : (I18N[k]?.[LANG === 'uk' ? 0 : 1] ?? k)).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
-const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many;
-const days = n => n + ' ' + (LANG === 'en' ? (n === 1 ? 'day' : 'days') : LANG === 'uk' ? plural(n, 'день', 'дні', 'днів') : plural(n, 'день', 'дня', 'дней'));
-const langButtons = () => Object.entries(LANGS).map(([k, v]) => `<button data-lang="${k}" class="${k === LANG ? 'on' : ''}">${v}</button>`).join('');
-function applyStatic() {
-  document.documentElement.lang = LANG;
-  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
-  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
-  document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', t(el.dataset.ta)));
-  document.querySelectorAll('.langs').forEach(el => el.innerHTML = langButtons());
-}
-applyStatic();
 
 const ICON = {
   heart: '<svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1"><path d="M12 21s-8-5.3-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.7 12 21 12 21z"/></svg>',
   com: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 22l4.4-2.4c.8.2 1.7.3 2.6.3 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>',
-  repost: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 4v4C7 9 4 13 3 20c2.5-3.5 6-5 11-5v4l7-7.5z"/></svg>',
   cam: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4zm3 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>',
   trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7z"/></svg>'
@@ -474,13 +314,9 @@ const NATIVE = window.ClipzNative || null;
 const WEB = CFG.webUrl || (NATIVE ? '' : location.origin + location.pathname);
 const APK = CFG.apkUrl || '';
 
+let guest = false;
 let me = null, liked = new Set(), following = new Set(), videos = [], muted = true, openVideo = null, started = false, social = true;
 const FR = new Map();   // id друга → { id, status, out }
-let reposted = new Set();            // видео, которые я репостнул
-const RB = new Map();   // id видео → [id друзей, которые его репостнули]
-const STREAK = new Map(), STREAK_MIN = 3;   // id друга → { days, today } — снежинки
-let streaksOn = true;
-const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Kyiv'; } catch { return 'Europe/Kyiv'; } })();
 const P = new Map();    // кэш профилей: id → { id, username, avatar_url }
 let deepId = new URLSearchParams(location.search).get('v');
 
@@ -500,16 +336,12 @@ function avaHTML(id, cls = '') {
 }
 
 /* ---------- установка ---------- */
-function installHint() {
-  if (NATIVE) return;
+if (!NATIVE) {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   if (!standalone) $('installHint').textContent = isIOS
-    ? t('Чтобы установить как приложение: Safari → кнопка «Поделиться» → «На экран „Домой“».')
-    : t('Чтобы установить как приложение: меню браузера ⋮ → «Установить приложение».');
-}
-installHint();
-if (!NATIVE) {
+    ? 'Чтобы установить как приложение: Safari → кнопка «Поделиться» → «На экран „Домой“».'
+    : 'Чтобы установить как приложение: меню браузера ⋮ → «Установить приложение».';
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
@@ -521,13 +353,12 @@ function setMode(m) {
   $('tReg').classList.toggle('on', m === 'reg');
   $('aName').classList.toggle('hide', m !== 'reg');
   $('aName').required = m === 'reg';
-  $('aBtn').textContent = m === 'reg' ? t('Создать аккаунт') : t('Войти');
+  $('aBtn').textContent = m === 'reg' ? 'Создать аккаунт' : 'Войти';
   $('aPass').autocomplete = m === 'reg' ? 'new-password' : 'current-password';
   $('authErr').textContent = '';
 }
 $('tLogin').onclick = () => setMode('login');
 $('tReg').onclick = () => setMode('reg');
-setMode('login');
 
 const ERR = {
   'Invalid login credentials': 'Неверный email или пароль',
@@ -535,7 +366,7 @@ const ERR = {
   'Email not confirmed': 'Email не подтверждён — проверьте почту',
   'Password should be at least 6 characters': 'Пароль должен быть от 6 символов'
 };
-const errText = e => (ERR[e?.message] && t(ERR[e.message])) || (/row-level security/.test(e?.message || '') ? t('Нет доступа') : e?.message && t(e.message)) || t('Ошибка, попробуйте ещё раз');
+const errText = e => ERR[e?.message] || (/row-level security/.test(e?.message || '') ? 'Нет доступа' : e?.message) || 'Ошибка, попробуйте ещё раз';
 const missingTable = e => e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache/.test(e.message || ''));
 
 $('authForm').addEventListener('submit', async e => {
@@ -545,12 +376,12 @@ $('authForm').addEventListener('submit', async e => {
   try {
     if (mode === 'reg') {
       const username = $('aName').value.trim().toLowerCase();
-      if (!/^[a-z0-9_.]{2,24}$/.test(username)) throw new Error(t('Никнейм: 2–24 символа, латиница, цифры, _ или .'));
+      if (!/^[a-z0-9_.]{2,24}$/.test(username)) throw new Error('Никнейм: 2–24 символа, латиница, цифры, _ или .');
       const { data: taken } = await sb.from('profiles').select('id').eq('username', username).maybeSingle();
-      if (taken) throw new Error(t('Этот никнейм уже занят'));
+      if (taken) throw new Error('Этот никнейм уже занят');
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { username } } });
       if (error) throw error;
-      if (!data.session) { $('authErr').textContent = t('Аккаунт создан. Подтвердите email по ссылке из письма и войдите.'); setMode('login'); }
+      if (!data.session) { $('authErr').textContent = 'Аккаунт создан. Подтвердите email по ссылке из письма и войдите.'; setMode('login'); }
     } else {
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
@@ -560,9 +391,26 @@ $('authForm').addEventListener('submit', async e => {
 });
 
 sb.auth.onAuthStateChange((_ev, session) => {
-  if (session?.user) { me = session.user; if (!started) start(); }
-  else { me = null; started = false; $('app').classList.add('hide'); $('auth').classList.remove('hide'); }
+  if (session?.user) { if (guest) leaveGuest(); me = session.user; if (!started) start(); }
+  else if (!guest) { me = null; started = false; $('app').classList.add('hide'); $('auth').classList.remove('hide'); }
 });
+
+/* ---------- инкогнито: только просмотр, без аккаунта ---------- */
+$('guestBtn').onclick = () => {
+  guest = true; me = { id: 'guest' };
+  following = new Set(); liked = new Set();
+  $('auth').classList.add('hide'); $('app').classList.remove('hide'); $('app').classList.add('guest');
+  feedMode = 'fy'; document.querySelectorAll('.topbar .ft').forEach(x => x.classList.toggle('on', x.dataset.m === 'fy'));
+  stack = ['vFeed']; show('vFeed');
+  loadFeed();
+};
+function leaveGuest() {
+  guest = false; me = null;
+  feedEl.querySelectorAll('video').forEach(v => v.pause());
+  feedEl.innerHTML = ''; io.disconnect();
+  $('app').classList.remove('guest'); $('app').classList.add('hide');
+}
+$('navLogin').onclick = () => { leaveGuest(); setMode('login'); $('auth').classList.remove('hide'); };
 
 async function start() {
   started = true;
@@ -570,10 +418,9 @@ async function start() {
   const { data: p } = await sb.from('profiles').select('id,username,avatar_url').eq('id', me.id).maybeSingle();
   keep(p || { id: me.id, username: me.user_metadata?.username || 'user' });
   await Promise.all([loadFollowing(), loadFriends(), refreshUnread()]);
-  await loadStreaks();
   if (!social) toast('Обновите сервер: выполните supabase-2.sql в Supabase', 5000);
   subscribeRealtime();
-  setInterval(() => { if (document.visibilityState === 'visible') { refreshUnread(); loadFriends().then(loadStreaks).then(refreshStreakUI); } }, 30000);
+  setInterval(() => { if (document.visibilityState === 'visible') { refreshUnread(); loadFriends(); } }, 30000);
   await loadFeed();
 }
 
@@ -592,7 +439,7 @@ async function toggleFollow(u) {
     ? await sb.from('follows').insert({ follower_id: me.id, following_id: u })
     : await sb.from('follows').delete().eq('follower_id', me.id).eq('following_id', u);
   if (error && error.code !== '23505') { on ? following.delete(u) : following.add(u); followUI(u); return toast(errText(error)); }
-  if (on) toast(t('Вы подписались на @{0}', nameOf(u)));
+  if (on) toast('Вы подписались на @' + nameOf(u));
 }
 function followUI(u) {
   document.querySelectorAll(`.slide[data-u="${CSS.escape(u)}"] .fplus`).forEach(el => el.classList.toggle('hide', following.has(u)));
@@ -615,40 +462,11 @@ function setFr(f) {
   FR.set(out ? f.addressee_id : f.requester_id, { id: f.id, status: f.status, out });
 }
 const isFriend = u => FR.get(u)?.status === 'accepted';
-const friendIds = () => [...FR].filter(([, f]) => f.status === 'accepted').map(([u]) => u);
-
-/* ---------- снежинки (серии общения) ---------- */
-async function loadStreaks() {
-  if (!social || !streaksOn) return;
-  let { data, error } = await sb.rpc('friend_streaks', { tz: TZ });
-  if (error && /time zone/i.test(error.message || '')) ({ data, error } = await sb.rpc('friend_streaks', { tz: 'Europe/Kyiv' }));
-  if (error) { if (error.code === 'PGRST202' || missingTable(error)) streaksOn = false; return; }
-  STREAK.clear();
-  for (const s of data || []) STREAK.set(s.friend_id, { days: s.days, today: s.today_done });
-}
-function snow(u) {
-  const s = STREAK.get(u);
-  if (!s || s.days < STREAK_MIN) return '';
-  return `<span class="snow ${s.today ? '' : 'risk'}" data-snow="${esc(u)}">❄️${s.days}${s.today ? '' : '⏳'}</span>`;
-}
-document.addEventListener('click', e => {
-  const el = e.target.closest('[data-snow]'); if (!el) return;
-  e.stopPropagation();
-  const s = STREAK.get(el.dataset.snow); if (!s) return;
-  toast(s.today ? t('❄️ {0} подряд! Пишите друг другу каждый день, чтобы снежинка не растаяла', days(s.days))
-                : t('⏳ Снежинка растает в полночь — напишите друг другу сегодня'), 4000);
-}, true);
-function refreshStreakUI() {
-  const v = curView();
-  if (v === 'vChats') renderChats();
-  if (v === 'vFriends') renderFriends();
-  if (v === 'vChat' && chatWith) chatTitle(chatWith);
-}
 function friendLabel(u) {
   const f = FR.get(u);
-  if (!f) return [t('Добавить в друзья'), ''];
-  if (f.status === 'accepted') return [t('Друзья ✓'), 'on'];
-  return f.out ? [t('Заявка отправлена'), 'on'] : [t('Принять заявку'), ''];
+  if (!f) return ['Добавить в друзья', ''];
+  if (f.status === 'accepted') return ['Друзья ✓', 'on'];
+  return f.out ? ['Заявка отправлена', 'on'] : ['Принять заявку', ''];
 }
 let unfriendArm = null;
 async function friendAction(u, retry = true) {
@@ -659,18 +477,18 @@ async function friendAction(u, retry = true) {
     const r = await sb.from('friendships').insert({ requester_id: me.id, addressee_id: u }).select('id,requester_id,addressee_id,status').single();
     error = r.error;
     if (error?.code === '23505' && retry) { await loadFriends(); return friendAction(u, false); }
-    if (!error) { setFr(r.data); toast(t('Заявка отправлена @{0}', nameOf(u))); }
+    if (!error) { setFr(r.data); toast('Заявка отправлена @' + nameOf(u)); }
   } else if (f.status === 'pending' && !f.out) {
     ({ error } = await sb.from('friendships').update({ status: 'accepted' }).eq('id', f.id));
-    if (!error) { f.status = 'accepted'; toast(t('Теперь вы друзья с @{0}', nameOf(u))); }
+    if (!error) { f.status = 'accepted'; toast('Теперь вы друзья с @' + nameOf(u)); }
   } else if (f.status === 'pending') {
     ({ error } = await sb.from('friendships').delete().eq('id', f.id));
-    if (!error) { FR.delete(u); toast(t('Заявка отменена')); }
+    if (!error) { FR.delete(u); toast('Заявка отменена'); }
   } else {
-    if (unfriendArm !== u) { unfriendArm = u; setTimeout(() => unfriendArm = null, 3000); return toast(t('Нажмите ещё раз, чтобы удалить из друзей')); }
+    if (unfriendArm !== u) { unfriendArm = u; setTimeout(() => unfriendArm = null, 3000); return toast('Нажмите ещё раз, чтобы удалить из друзей'); }
     unfriendArm = null;
     ({ error } = await sb.from('friendships').delete().eq('id', f.id));
-    if (!error) { FR.delete(u); toast(t('Удалён из друзей')); }
+    if (!error) { FR.delete(u); toast('Удалён из друзей'); }
   }
   if (error) toast(errText(error));
   await loadFriends();
@@ -690,8 +508,8 @@ function refreshCurrent() {
 }
 
 /* ---------- лента ---------- */
-const SEL = 'id,url,path,caption,created_at,user_id,author:profiles!videos_user_id_fkey(id,username,avatar_url),likes(count),comments(count),reposts(count)';
-const norm = v => { keep(v.author); return { ...v, name: v.author?.username || 'user', lc: v.likes?.[0]?.count || 0, cc: v.comments?.[0]?.count || 0, rc: v.reposts?.[0]?.count || 0 }; };
+const SEL = 'id,url,path,caption,created_at,user_id,author:profiles!videos_user_id_fkey(id,username,avatar_url),likes(count),comments(count)';
+const norm = v => { keep(v.author); return { ...v, name: v.author?.username || 'user', lc: v.likes?.[0]?.count || 0, cc: v.comments?.[0]?.count || 0 }; };
 const trimOf = u => { const m = /#t=([\d.]+)(?:,([\d.]+))?$/.exec(u || ''); return m ? { base: u.slice(0, m.index), s: +m[1], e: m[2] ? +m[2] : 0 } : { base: u || '', s: 0, e: 0 }; };
 let feedMode = 'fy';
 
@@ -702,39 +520,17 @@ document.querySelectorAll('.topbar .ft').forEach(b => b.onclick = () => {
   loadFeed();
 });
 
-async function loadRepostInfo(fr) {
-  const { data, error } = await sb.from('reposts').select('user_id,video_id').in('user_id', [me.id, ...fr]).order('created_at', { ascending: false }).limit(1000);
-  if (error) return;
-  reposted = new Set(); RB.clear();
-  for (const r of data || []) {
-    if (r.user_id === me.id) { reposted.add(r.video_id); continue; }
-    if (!RB.has(r.video_id)) RB.set(r.video_id, []);
-    RB.get(r.video_id).push(r.user_id);
-  }
-}
-
 async function loadFeed() {
-  $('feed').innerHTML = '<div class="empty"><p>' + t('Загрузка…') + '</p></div>';
-  const fr = friendIds();
-  let q = sb.from('videos').select(SEL), rq = null;
-  if (feedMode === 'fr') {
-    if (!fr.length) { $('feed').innerHTML = '<div class="empty"><h2>' + t('Нет друзей') + '</h2><p>' + t('Добавьте друзей во вкладке «Друзья» — здесь появятся их видео и репосты.') + '</p></div>'; return; }
-    q = q.in('user_id', fr).order('created_at', { ascending: false }).limit(150);
-    rq = sb.from('reposts').select('created_at,video:videos(' + SEL + ')').in('user_id', fr).order('created_at', { ascending: false }).limit(150);
-  } else if (feedMode === 'subs') {
-    if (!following.size) { $('feed').innerHTML = '<div class="empty"><h2>' + t('Нет подписок') + '</h2><p>' + t('Нажмите «+» на аватарке автора в ленте или «Подписаться» в его профиле.') + '</p></div>'; return; }
+  $('feed').innerHTML = '<div class="empty"><p>Загрузка…</p></div>';
+  let q = sb.from('videos').select(SEL);
+  if (feedMode === 'subs') {
+    if (!following.size) { $('feed').innerHTML = '<div class="empty"><h2>Нет подписок</h2><p>Нажмите «+» на аватарке автора в ленте или «Подписаться» в его профиле.</p></div>'; return; }
     q = q.in('user_id', [...following]).order('created_at', { ascending: false }).limit(150);
   } else q = q.order('created_at', { ascending: false }).limit(300);
-  const [{ data, error }, { data: mine }, rr] = await Promise.all([q, sb.from('likes').select('video_id').eq('user_id', me.id), rq || { data: [] }, loadRepostInfo(fr)]);
-  if (error) { $('feed').innerHTML = '<div class="empty"><h2>' + t('Нет связи') + '</h2><p>' + esc(errText(error)) + '</p></div>'; return; }
+  const [{ data, error }, { data: mine }] = await Promise.all([q, guest ? { data: [] } : sb.from('likes').select('video_id').eq('user_id', me.id)]);
+  if (error) { $('feed').innerHTML = '<div class="empty"><h2>Нет связи</h2><p>' + esc(errText(error)) + '</p></div>'; return; }
   liked = new Set((mine || []).map(r => r.video_id));
-  videos = (data || []).map(v => ({ ...norm(v), t: v.created_at }));
-  if (feedMode === 'fr') {
-    for (const r of rr.data || []) if (r.video) videos.push({ ...norm(r.video), t: r.created_at });
-    const uniq = new Map();
-    for (const v of videos) { const o = uniq.get(v.id); if (!o || o.t < v.t) uniq.set(v.id, v); }
-    videos = [...uniq.values()].sort((a, b) => a.t < b.t ? 1 : -1);
-  }
+  videos = (data || []).map(norm);
   if (feedMode === 'fy') shuffle(videos);
   if (deepId) {
     let i = videos.findIndex(v => v.id === deepId);
@@ -745,23 +541,18 @@ async function loadFeed() {
   renderFeed();
 }
 
-function repostLabel(v) {
-  const rb = RB.get(v.id); if (!rb?.length) return '';
-  return `<div class="rp" data-u="${esc(rb[0])}">🔁 ${esc(rb.length > 1 ? t('{0} и ещё {1} сделали репост', '@' + nameOf(rb[0]), rb.length - 1) : t('{0} сделал(а) репост', '@' + nameOf(rb[0])))}</div>`;
-}
 function slideHTML(v) {
   const T = trimOf(v.url);
   const plus = v.user_id !== me.id && !following.has(v.user_id) ? '<i class="fplus">+</i>' : '<i class="fplus hide">+</i>';
   return `<div class="slide" data-id="${esc(v.id)}" data-u="${esc(v.user_id)}">
     <video src="${esc(T.base)}#t=${T.s}" data-s="${T.s}" data-e="${T.e}" playsinline ${T.s || T.e ? '' : 'loop'} muted preload="metadata"></video>
     <div class="shade"></div>
-    <div class="meta">${repostLabel(v)}<div class="who">@${esc(v.name)}</div><div class="cap">${esc(v.caption)}</div></div>
+    <div class="meta"><div class="who">@${esc(v.name)}</div><div class="cap">${esc(v.caption)}</div></div>
     <div class="side">
-      <button class="bAva" aria-label="${t('Профиль автора')}">${avaHTML(v.user_id)}${v.user_id === me.id ? '' : plus}</button>
-      <button class="bLike ${liked.has(v.id) ? 'liked' : ''}" aria-label="${t('Лайк')}">${ICON.heart}<span>${fmt(v.lc)}</span></button>
-      <button class="bCom" aria-label="${t('Комментарии')}">${ICON.com}<span>${fmt(v.cc)}</span></button>
-      ${v.user_id === me.id ? '' : `<button class="bRep ${reposted.has(v.id) ? 'reposted' : ''}" aria-label="${t('Репост')}">${ICON.repost}<span>${v.rc ? fmt(v.rc) : t('Репост')}</span></button>`}
-      <button class="bShare" aria-label="${t('Поделиться')}">${ICON.share}<span>${t('Ссылка')}</span></button>
+      <button class="bAva" aria-label="Профиль автора">${avaHTML(v.user_id)}${v.user_id === me.id ? '' : plus}</button>
+      <button class="bLike ${liked.has(v.id) ? 'liked' : ''}" aria-label="Лайк">${ICON.heart}<span>${fmt(v.lc)}</span></button>
+      <button class="bCom" aria-label="Комментарии">${ICON.com}<span>${fmt(v.cc)}</span></button>
+      <button class="bShare" aria-label="Поделиться">${ICON.share}<span>Ссылка</span></button>
     </div>
   </div>`;
 }
@@ -783,13 +574,13 @@ feedEl.addEventListener('ended', e => { const v = e.target; v.currentTime = +v.d
 function renderFeed() {
   io.disconnect();
   if (!videos.length) {
-    feedEl.innerHTML = '<div class="empty"><h2>' + t('Пока пусто') + '</h2><p>' + t('Опубликуйте первое видео — нажмите «+» внизу.') + '</p></div>';
+    feedEl.innerHTML = '<div class="empty"><h2>Пока пусто</h2><p>Опубликуйте первое видео — нажмите «+» внизу.</p></div>';
     return;
   }
   feedEl.innerHTML = videos.map(slideHTML).join('');
   feedEl.scrollTop = 0;
   feedEl.querySelectorAll('.slide').forEach(s => io.observe(s));
-  if (muted) { const first = feedEl.querySelector('.slide'); first?.insertAdjacentHTML('beforeend', '<div class="mutebadge">' + t('🔇 Нажмите для звука') + '</div>'); }
+  if (muted) { const first = feedEl.querySelector('.slide'); first?.insertAdjacentHTML('beforeend', '<div class="mutebadge">🔇 Нажмите для звука</div>'); }
 }
 
 const byId = id => videos.find(v => v.id === id);
@@ -797,16 +588,16 @@ let lastTap = 0;
 feedEl.addEventListener('click', e => {
   const slide = e.target.closest('.slide'); if (!slide) return;
   const v = byId(slide.dataset.id);
+  if (guest && (e.target.closest('.side') || e.target.closest('.who'))) return;
   if (e.target.closest('.fplus')) return toggleFollow(v.user_id);
   if (e.target.closest('.bAva') || e.target.closest('.who')) return openUser(v.user_id);
-  if (e.target.closest('.rp')) return openUser(e.target.closest('.rp').dataset.u);
   if (e.target.closest('.bLike')) return toggleLike(v, slide);
-  if (e.target.closest('.bRep')) return toggleRepost(v, slide);
   if (e.target.closest('.bCom')) return openComments(v);
   if (e.target.closest('.bShare')) return shareVideo(v);
   const vid = slide.querySelector('video');
   const now = Date.now();
   if (now - lastTap < 300) {
+    if (guest) { lastTap = 0; return toast('Войдите, чтобы ставить лайки'); }
     if (!liked.has(v.id)) toggleLike(v, slide);
     slide.insertAdjacentHTML('beforeend', '<svg class="bigheart" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.7 12 21 12 21z"/></svg>');
     setTimeout(() => slide.querySelector('.bigheart')?.remove(), 800);
@@ -832,35 +623,19 @@ async function toggleLike(v, slide) {
   if (error && error.code !== '23505') {
     on ? liked.delete(v.id) : liked.add(v.id); v.lc += on ? -1 : 1;
     if (btn) { btn.classList.toggle('liked', !on); btn.querySelector('span').textContent = fmt(v.lc); }
-    toast(t('Не получилось: {0}', errText(error)));
+    toast('Не получилось: ' + errText(error));
   }
-}
-
-async function toggleRepost(v, slide) {
-  const btn = slide?.querySelector('.bRep');
-  const ui = () => { if (btn) { btn.classList.toggle('reposted', reposted.has(v.id)); btn.querySelector('span').textContent = v.rc ? fmt(v.rc) : t('Репост'); } };
-  const on = !reposted.has(v.id);
-  on ? reposted.add(v.id) : reposted.delete(v.id); v.rc += on ? 1 : -1; ui();
-  const { error } = on
-    ? await sb.from('reposts').insert({ user_id: me.id, video_id: v.id })
-    : await sb.from('reposts').delete().eq('user_id', me.id).eq('video_id', v.id);
-  if (error && error.code !== '23505') {
-    on ? reposted.delete(v.id) : reposted.add(v.id); v.rc += on ? -1 : 1; ui();
-    return toast(t('Не получилось: {0}', errText(error)));
-  }
-  meCache = null;
-  toast(on ? t('🔁 Репост! Друзья увидят видео в ленте «Друзья»') : t('Репост убран'));
 }
 
 /* ---------- поделиться ---------- */
 async function shareText(text) {
   if (NATIVE) { NATIVE.share(text); return; }
   try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(text); toast(t('Скопировано')); } catch { toast(t('Не удалось скопировать')); }
+  try { await navigator.clipboard.writeText(text); toast('Скопировано'); } catch { toast('Не удалось скопировать'); }
 }
-const links = () => (WEB ? '\n\n📱 iPhone: ' + WEB + '\n' + t('(Safari → Поделиться → На экран «Домой»)') : '') + (APK ? '\n\n🤖 Android: ' + APK : '');
-const shareVideo = v => shareText(t('🎬 Видео от @{0} в Clipz', v.name) + (v.caption ? ': ' + v.caption : '') + '\n' + (WEB ? WEB + '?v=' + encodeURIComponent(v.id) : trimOf(v.url).base) + (APK ? '\n\n🤖 ' + t('Android-приложение') + ': ' + APK : ''));
-const invite = () => shareText(t('Присоединяйся ко мне в Clipz — короткие видео для своих! Мой ник: @{0}', nameOf(me.id)) + (CFG.siteUrl ? '\n\n' + t('Скачать для Android и iPhone:') + ' ' + CFG.siteUrl : links()));
+const links = () => (WEB ? '\n\n📱 iPhone: ' + WEB + '\n(Safari → Поделиться → На экран «Домой»)' : '') + (APK ? '\n\n🤖 Android: ' + APK : '');
+const shareVideo = v => shareText('🎬 Видео от @' + v.name + ' в Clipz' + (v.caption ? ': ' + v.caption : '') + '\n' + (WEB ? WEB + '?v=' + encodeURIComponent(v.id) : trimOf(v.url).base) + (APK ? '\n\n🤖 Android-приложение: ' + APK : ''));
+const invite = () => shareText('Присоединяйся ко мне в Clipz — короткие видео для своих! Мой ник: @' + nameOf(me.id) + (CFG.siteUrl ? '\n\nСкачать для Android и iPhone: ' + CFG.siteUrl : links()));
 $('refresh').onclick = () => loadFeed();
 
 /* ---------- комментарии ---------- */
@@ -868,15 +643,15 @@ async function openComments(v) {
   openVideo = v;
   $('sheetBg').classList.remove('hide');
   requestAnimationFrame(() => $('sheet').classList.add('open'));
-  $('cTitle').textContent = t('Комментарии') + ' · ' + v.cc;
-  $('cList').innerHTML = '<p class="small">' + t('Загрузка…') + '</p>';
+  $('cTitle').textContent = 'Комментарии · ' + v.cc;
+  $('cList').innerHTML = '<p class="small">Загрузка…</p>';
   const { data, error } = await sb.from('comments').select('id,body,created_at,user_id,author:profiles!comments_user_id_fkey(id,username,avatar_url)').eq('video_id', v.id).order('created_at');
   if (openVideo !== v) return;
   if (error) { $('cList').innerHTML = '<p class="small">' + esc(errText(error)) + '</p>'; return; }
   (data || []).forEach(c => keep(c.author));
   $('cList').innerHTML = (data || []).length ? data.map(c =>
-    `<div class="cm" data-id="${esc(c.id)}" data-u="${esc(c.user_id)}">${avaHTML(c.user_id, 'sm')}<div><div class="n">@${esc(nameOf(c.user_id))} · ${ago(c.created_at)}</div><div class="t">${esc(c.body)}</div></div>${c.user_id === me.id ? '<button class="x">' + t('удалить') + '</button>' : ''}</div>`
-  ).join('') : '<p class="small">' + t('Комментариев пока нет — будьте первым.') + '</p>';
+    `<div class="cm" data-id="${esc(c.id)}" data-u="${esc(c.user_id)}">${avaHTML(c.user_id, 'sm')}<div><div class="n">@${esc(nameOf(c.user_id))} · ${ago(c.created_at)}</div><div class="t">${esc(c.body)}</div></div>${c.user_id === me.id ? '<button class="x">удалить</button>' : ''}</div>`
+  ).join('') : '<p class="small">Комментариев пока нет — будьте первым.</p>';
   $('cList').scrollTop = 1e6;
 }
 function closeSheet() { $('sheet').classList.remove('open'); $('sheetBg').classList.add('hide'); $('cInput').blur(); openVideo = null; }
@@ -885,7 +660,7 @@ function bumpComments(v, d) {
   v.cc += d;
   const s = document.querySelector(`.slide[data-id="${CSS.escape(v.id)}"] .bCom span`);
   if (s) s.textContent = fmt(v.cc);
-  $('cTitle').textContent = t('Комментарии') + ' · ' + v.cc;
+  $('cTitle').textContent = 'Комментарии · ' + v.cc;
 }
 $('cForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -922,7 +697,6 @@ function show(view) {
   if (view === 'vChats') renderChats();
 }
 function go(view) {
-  if (view === 'vMe' && curView() !== 'vMe') ptab = 'v';
   if (ROOT.includes(view)) stack = [view];
   else if (curView() !== view) stack.push(view);
   show(view);
@@ -932,70 +706,64 @@ function back() {
   if (curView() !== 'vFeed') { go('vFeed'); return true; }
   return false;
 }
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.v));
+document.querySelectorAll('nav button[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
 document.addEventListener('click', e => { if (e.target.closest('[data-back]')) back(); });
 window.clipzBack = () => {
   if ($('sheet').classList.contains('open')) { closeSheet(); return true; }
   if ($('app').classList.contains('hide')) return false;
+  if (guest) { $('navLogin').click(); return true; }
   return back();
 };
 
 /* ---------- профили ---------- */
-let viewUser = null, gridVideos = [], ptab = 'v', meCache = null;
-const gridOf = d => ptab === 'rp' ? d.rlist : d.list;
+let viewUser = null, gridVideos = [];
 function openUser(u) {
   if (!u) return;
   if (u === me.id) return go('vMe');
-  viewUser = u; ptab = 'v'; $('uTitle').textContent = '@' + nameOf(u);
-  $('userBox').innerHTML = '<p class="note">' + t('Загрузка…') + '</p>';
+  viewUser = u; $('uTitle').textContent = '@' + nameOf(u);
+  $('userBox').innerHTML = '<p class="note">Загрузка…</p>';
   go('vUser'); renderUser();
 }
 async function profileData(u) {
-  const [vids, rps, f1, f2] = await Promise.all([
+  const [vids, f1, f2] = await Promise.all([
     sb.from('videos').select(SEL).eq('user_id', u).order('created_at', { ascending: false }),
-    sb.from('reposts').select('created_at,video:videos(' + SEL + ')').eq('user_id', u).order('created_at', { ascending: false }).limit(150),
     social ? sb.from('follows').select('follower_id', { count: 'exact', head: true }).eq('following_id', u) : { count: 0 },
     social ? sb.from('follows').select('following_id', { count: 'exact', head: true }).eq('follower_id', u) : { count: 0 },
     loadProfiles([u])
   ]);
   const list = (vids.data || []).map(norm);
-  const rlist = (rps.data || []).filter(r => r.video).map(r => norm(r.video));
-  return { list, rlist, followers: f1.count || 0, follows: f2.count || 0, likes: list.reduce((a, v) => a + v.lc, 0) };
+  return { list, followers: f1.count || 0, follows: f2.count || 0, likes: list.reduce((a, v) => a + v.lc, 0) };
 }
 function profileHTML(u, d, isMe) {
   const [fl, fc] = friendLabel(u);
   const btns = isMe
-    ? `<button class="btn ghost" data-act="invite">${t('Пригласить друзей')}</button><button class="btn ghost" data-act="logout">${t('Выйти')}</button>`
-    : `<button class="btn ${following.has(u) ? 'on' : ''}" data-act="follow">${following.has(u) ? t('Вы подписаны') : t('Подписаться')}</button>
+    ? `<button class="btn ghost" data-act="invite">Пригласить друзей</button><button class="btn ghost" data-act="logout">Выйти</button>`
+    : `<button class="btn ${following.has(u) ? 'on' : ''}" data-act="follow">${following.has(u) ? 'Вы подписаны' : 'Подписаться'}</button>
        <button class="btn ghost ${fc}" data-act="friend">${fl}</button>
-       ${isFriend(u) ? '<button class="btn ghost" data-act="chat">' + t('Написать') + '</button>' : ''}`;
-  const rpTab = ptab === 'rp';
-  const cells = gridOf(d).map(v => { const T = trimOf(v.url); return `<div class="cell" data-vid="${esc(v.id)}"><video src="${esc(T.base)}#t=${T.s + .1}" muted playsinline preload="metadata"></video>${rpTab ? `<span class="au">@${esc(v.name)}</span>` : ''}<span class="lk">♥ ${fmt(v.lc)}</span>${isMe && !rpTab ? `<button class="del" data-act="del" aria-label="${t('Удалить')}">${ICON.trash}</button>` : ''}</div>`; }).join('');
+       ${isFriend(u) ? '<button class="btn ghost" data-act="chat">Написать</button>' : ''}`;
+  const cells = d.list.map(v => { const T = trimOf(v.url); return `<div class="cell" data-vid="${esc(v.id)}"><video src="${esc(T.base)}#t=${T.s + .1}" muted playsinline preload="metadata"></video><span class="lk">♥ ${fmt(v.lc)}</span>${isMe ? `<button class="del" data-act="del" aria-label="Удалить">${ICON.trash}</button>` : ''}</div>`; }).join('');
   return `<div class="prof">
-    <button class="bigava" ${isMe ? `data-act="ava" aria-label="${t('Сменить фото')}"` : 'tabindex="-1"'}>${avaHTML(u, 'xl')}${isMe ? `<i class="cam">${ICON.cam}</i>` : ''}</button>
+    <button class="bigava" ${isMe ? 'data-act="ava" aria-label="Сменить фото"' : 'tabindex="-1"'}>${avaHTML(u, 'xl')}${isMe ? `<i class="cam">${ICON.cam}</i>` : ''}</button>
     <h2>@${esc(nameOf(u))}</h2>
-    ${!isMe && STREAK.get(u)?.days >= STREAK_MIN ? `<div class="streakline" data-snow="${esc(u)}">${t('❄️ {0} подряд общаетесь', days(STREAK.get(u).days))}${STREAK.get(u).today ? '' : ' · ' + t('⏳ напишите сегодня')}</div>` : ''}
-    <div class="stats"><div><b>${fmt(d.followers)}</b><span>${t('подписчиков')}</span></div><div><b>${fmt(d.follows)}</b><span>${t('подписок')}</span></div><div><b>${fmt(d.likes)}</b><span>${t('лайков')}</span></div></div>
+    <div class="stats"><div><b>${fmt(d.followers)}</b><span>подписчиков</span></div><div><b>${fmt(d.follows)}</b><span>подписок</span></div><div><b>${fmt(d.likes)}</b><span>лайков</span></div></div>
     <div class="pbtns">${btns}</div>
   </div>
-  ${isMe ? `<div class="langs" style="margin:-6px auto 16px">${langButtons()}</div>` : ''}
-  <div class="ptabs"><button data-act="tab-v" class="${rpTab ? '' : 'on'}">${t('Видео')} · ${d.list.length}</button><button data-act="tab-rp" class="${rpTab ? 'on' : ''}">🔁 ${t('Репосты')} · ${d.rlist.length}</button></div>
-  <div class="grid">${cells || `<p class="small" style="grid-column:1/-1;text-align:center;padding:20px">${rpTab ? t('Репостов пока нет') : isMe ? t('У вас пока нет видео') : t('Видео пока нет')}</p>`}</div>`;
+  <div class="grid">${cells || `<p class="small" style="grid-column:1/-1;text-align:center;padding:20px">${isMe ? 'У вас пока нет видео' : 'Видео пока нет'}</p>`}</div>`;
 }
 let userCache = null;
 async function renderUser(fast) {
   const u = viewUser; if (!u) return;
   if (!(fast && userCache?.u === u)) { const d = await profileData(u); if (viewUser !== u) return; userCache = { u, d }; }
-  gridVideos = gridOf(userCache.d);
+  gridVideos = userCache.d.list;
   $('uTitle').textContent = '@' + nameOf(u);
   $('userBox').innerHTML = profileHTML(u, userCache.d, false);
 }
-async function renderMe(fast) {
-  if (!$('meBox').innerHTML) $('meBox').innerHTML = '<p class="note">' + t('Загрузка…') + '</p>';
-  if (!(fast && meCache)) { const d = await profileData(me.id); meCache = d; }
+async function renderMe() {
+  if (!$('meBox').innerHTML) $('meBox').innerHTML = '<p class="note">Загрузка…</p>';
+  const d = await profileData(me.id);
   if (curView() !== 'vMe') return;
-  gridVideos = gridOf(meCache);
-  $('meBox').innerHTML = profileHTML(me.id, meCache, true);
+  gridVideos = d.list;
+  $('meBox').innerHTML = profileHTML(me.id, d, true);
 }
 let delArm = null;
 async function profileClick(e, isMe) {
@@ -1012,20 +780,18 @@ async function profileClick(e, isMe) {
   }
   if (act === 'friend') return friendAction(viewUser);
   if (act === 'chat') return openChat(viewUser);
-  if (act === 'tab-v' || act === 'tab-rp') { ptab = act === 'tab-rp' ? 'rp' : 'v'; return isMe ? renderMe(true) : renderUser(true); }
   if (!cell) return;
   const v = gridVideos.find(x => x.id === cell.dataset.vid); if (!v) return;
   if (act === 'del') {
-    if (delArm !== v.id) { delArm = v.id; toast(t('Нажмите ещё раз, чтобы удалить видео')); setTimeout(() => delArm = null, 3000); return; }
+    if (delArm !== v.id) { delArm = v.id; toast('Нажмите ещё раз, чтобы удалить видео'); setTimeout(() => delArm = null, 3000); return; }
     delArm = null;
     await sb.storage.from('videos').remove([v.path]);
     const { error } = await sb.from('videos').delete().eq('id', v.id);
     if (error) return toast(errText(error));
     videos = videos.filter(x => x.id !== v.id); renderFeed();
-    toast(t('Видео удалено')); return renderMe();
+    toast('Видео удалено'); return renderMe();
   }
-  const ids = new Set(gridVideos.map(x => x.id));
-  videos = [v, ...gridVideos.filter(x => x.id !== v.id), ...videos.filter(x => !ids.has(x.id))];
+  videos = [v, ...gridVideos.filter(x => x.id !== v.id), ...videos.filter(x => x.user_id !== v.user_id)];
   go('vFeed'); renderFeed();
 }
 $('meBox').addEventListener('click', e => profileClick(e, true));
@@ -1040,16 +806,16 @@ function squareJpeg(file, n) {
       c.width = c.height = n;
       c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, n, n);
       URL.revokeObjectURL(img.src);
-      c.toBlob(b => b ? res(b) : rej(new Error(t('Не удалось обработать фото'))), 'image/jpeg', .85);
+      c.toBlob(b => b ? res(b) : rej(new Error('Не удалось обработать фото')), 'image/jpeg', .85);
     };
-    img.onerror = () => rej(new Error(t('Не удалось открыть фото')));
+    img.onerror = () => rej(new Error('Не удалось открыть фото'));
     img.src = URL.createObjectURL(file);
   });
 }
 $('avaFile').addEventListener('change', async () => {
   const f = $('avaFile').files[0]; $('avaFile').value = '';
   if (!f) return;
-  toast(t('Загружаем фото…'), 5000);
+  toast('Загружаем фото…', 5000);
   try {
     const blob = await squareJpeg(f, 320);
     const path = `${me.id}/${Date.now()}.jpg`;
@@ -1059,14 +825,14 @@ $('avaFile').addEventListener('change', async () => {
     const { error: e2 } = await sb.from('profiles').update({ avatar_url: url }).eq('id', me.id);
     if (e2) throw e2;
     keep({ id: me.id, avatar_url: url });
-    toast(t('Фото профиля обновлено'));
+    toast('Фото профиля обновлено');
     renderMe();
-  } catch (err) { toast(t('Ошибка: {0}', /bucket|not found/i.test(err.message || '') ? 'supabase-2.sql' : errText(err)), 3500); }
+  } catch (err) { toast('Ошибка: ' + (/bucket|not found/i.test(err.message || '') ? 'выполните supabase-2.sql' : errText(err)), 3500); }
 });
 
 /* ---------- вкладка «Друзья» ---------- */
 function urow(u, sub, btns) {
-  return `<div class="urow" data-u="${esc(u)}">${avaHTML(u)}<div class="un"><b>@${esc(nameOf(u))}${snow(u)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><div class="ubtns">${btns}</div></div>`;
+  return `<div class="urow" data-u="${esc(u)}">${avaHTML(u)}<div class="un"><b>@${esc(nameOf(u))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><div class="ubtns">${btns}</div></div>`;
 }
 function friendBtn(u) { const [l, c] = friendLabel(u); return `<button class="btn sm ${c ? 'ghost' : ''}" data-act="friend">${l}</button>`; }
 function renderFriends() {
@@ -1076,9 +842,9 @@ function renderFriends() {
   const out = all.filter(([, f]) => f.status === 'pending' && f.out);
   const fr = all.filter(([, f]) => f.status === 'accepted');
   let h = '';
-  if (inc.length) h += `<div class="sec">${t('Заявки в друзья')} · ${inc.length}</div>` + inc.map(([u]) => urow(u, t('хочет дружить'), '<button class="btn sm" data-act="friend">' + t('Принять') + '</button><button class="btn sm ghost" data-act="decline">✕</button>')).join('');
-  h += `<div class="sec">${t('Мои друзья')} · ${fr.length}</div>` + (fr.length ? fr.map(([u]) => urow(u, '', '<button class="btn sm" data-act="chat">' + t('Написать') + '</button>')).join('') : '<p class="small">' + t('Найдите друзей по никнейму в поиске выше или пригласите их по ссылке.') + '</p><button class="btn ghost" style="margin-top:10px" data-act="invite">' + t('Пригласить друзей') + '</button>');
-  if (out.length) h += `<div class="sec">${t('Отправленные заявки')}</div>` + out.map(([u]) => urow(u, t('ждём ответа'), '<button class="btn sm ghost" data-act="friend">' + t('Отменить') + '</button>')).join('');
+  if (inc.length) h += `<div class="sec">Заявки в друзья · ${inc.length}</div>` + inc.map(([u]) => urow(u, 'хочет дружить', '<button class="btn sm" data-act="friend">Принять</button><button class="btn sm ghost" data-act="decline">✕</button>')).join('');
+  h += `<div class="sec">Мои друзья · ${fr.length}</div>` + (fr.length ? fr.map(([u]) => urow(u, '', '<button class="btn sm" data-act="chat">Написать</button>')).join('') : '<p class="small">Найдите друзей по никнейму в поиске выше или пригласите их по ссылке.</p><button class="btn ghost" style="margin-top:10px" data-act="invite">Пригласить друзей</button>');
+  if (out.length) h += `<div class="sec">Отправленные заявки</div>` + out.map(([u]) => urow(u, 'ждём ответа', '<button class="btn sm ghost" data-act="friend">Отменить</button>')).join('');
   $('fLists').innerHTML = h;
 }
 let searchT = null;
@@ -1089,7 +855,7 @@ $('fSearch').addEventListener('input', () => {
   searchT = setTimeout(async () => {
     const { data } = await sb.from('profiles').select('id,username,avatar_url').ilike('username', `%${q}%`).neq('id', me.id).limit(20);
     (data || []).forEach(keep);
-    $('fResults').innerHTML = (data || []).length ? '<div class="sec">' + t('Результаты поиска') + '</div>' + data.map(p => urow(p.id, following.has(p.id) ? t('вы подписаны') : '', friendBtn(p.id))).join('') : '<p class="small" style="padding:10px 0">' + t('Никого не нашли') + '</p>';
+    $('fResults').innerHTML = (data || []).length ? '<div class="sec">Результаты поиска</div>' + data.map(p => urow(p.id, following.has(p.id) ? 'вы подписаны' : '', friendBtn(p.id))).join('') : '<p class="small" style="padding:10px 0">Никого не нашли</p>';
   }, 300);
 });
 $('vFriends').addEventListener('click', async e => {
@@ -1115,7 +881,7 @@ async function refreshUnread() {
 }
 async function renderChats() {
   if (!social) { $('chatList').innerHTML = '<p class="note">Выполните supabase-2.sql в Supabase, чтобы включить сообщения.</p>'; return; }
-  if (!$('chatList').innerHTML) $('chatList').innerHTML = '<p class="note">' + t('Загрузка…') + '</p>';
+  if (!$('chatList').innerHTML) $('chatList').innerHTML = '<p class="note">Загрузка…</p>';
   const { data, error } = await sb.from('messages').select(MSEL).or(`sender_id.eq.${me.id},receiver_id.eq.${me.id}`).order('created_at', { ascending: false }).limit(500);
   if (error) { $('chatList').innerHTML = '<p class="note">' + esc(errText(error)) + '</p>'; return; }
   const conv = new Map();
@@ -1125,11 +891,11 @@ async function renderChats() {
     if (m.receiver_id === me.id && !m.seen) conv.get(u).n++;
   }
   for (const [u, f] of FR) if (f.status === 'accepted' && !conv.has(u)) conv.set(u, { last: null, n: 0 });
-  await Promise.all([loadProfiles([...conv.keys()]), loadStreaks()]);
+  await loadProfiles([...conv.keys()]);
   if (curView() !== 'vChats') return;
   $('chatList').innerHTML = conv.size ? [...conv.entries()].map(([u, c]) =>
-    `<div class="crow ${c.n ? 'unread' : ''}" data-u="${esc(u)}">${avaHTML(u)}<div class="un"><b>@${esc(nameOf(u))}${snow(u)}</b><small>${c.last ? (c.last.sender_id === me.id ? t('Вы') + ': ' : '') + esc(c.last.body) : t('Напишите первым')}</small></div>${c.n ? `<span class="cnt">${c.n}</span>` : c.last ? `<time>${ago(c.last.created_at)}</time>` : ''}</div>`
-  ).join('') : '<p class="note">' + t('Пока нет переписок. Добавьте друзей во вкладке «Друзья» — и сможете переписываться.') + '</p>';
+    `<div class="crow ${c.n ? 'unread' : ''}" data-u="${esc(u)}">${avaHTML(u)}<div class="un"><b>@${esc(nameOf(u))}</b><small>${c.last ? (c.last.sender_id === me.id ? 'Вы: ' : '') + esc(c.last.body) : 'Напишите первым'}</small></div>${c.n ? `<span class="cnt">${c.n}</span>` : c.last ? `<time>${ago(c.last.created_at)}</time>` : ''}</div>`
+  ).join('') : '<p class="note">Пока нет переписок. Добавьте друзей во вкладке «Друзья» — и сможете переписываться.</p>';
 }
 $('chatList').addEventListener('click', e => { const r = e.target.closest('.crow'); if (r) openChat(r.dataset.u); });
 
@@ -1137,8 +903,8 @@ let chatWith = null, chatMsgs = [], chatPoll = null;
 async function openChat(u) {
   chatWith = u; chatMsgs = [];
   await loadProfiles([u]);
-  $('chAva').innerHTML = avaHTML(u, 'sm'); chatTitle(u);
-  $('msgs').innerHTML = '<p class="note">' + t('Загрузка…') + '</p>';
+  $('chAva').innerHTML = avaHTML(u, 'sm'); $('chName').textContent = '@' + nameOf(u);
+  $('msgs').innerHTML = '<p class="note">Загрузка…</p>';
   go('vChat'); chatGate();
   const { data } = await sb.from('messages').select(MSEL)
     .or(`and(sender_id.eq.${me.id},receiver_id.eq.${u}),and(sender_id.eq.${u},receiver_id.eq.${me.id})`)
@@ -1148,7 +914,6 @@ async function openChat(u) {
   renderMsgs(); markRead(u);
   clearInterval(chatPoll); chatPoll = setInterval(pollChat, 4000);
 }
-function chatTitle(u) { $('chName').innerHTML = '@' + esc(nameOf(u)) + snow(u); }
 function chatGate() {
   const ok = isFriend(chatWith);
   $('chNote').classList.toggle('hide', ok);
@@ -1157,7 +922,7 @@ function chatGate() {
 function stopChat() { clearInterval(chatPoll); chatPoll = null; chatWith = null; }
 function msgHTML(m) { return `<div class="msg ${m.sender_id === me.id ? 'me' : 'them'}">${esc(m.body)}<time>${hhmm(m.created_at)}</time></div>`; }
 function renderMsgs() {
-  $('msgs').innerHTML = chatMsgs.length ? chatMsgs.map(msgHTML).join('') : '<p class="note">' + t('Сообщений пока нет. Напишите первым!') + '</p>';
+  $('msgs').innerHTML = chatMsgs.length ? chatMsgs.map(msgHTML).join('') : '<p class="note">Сообщений пока нет. Напишите первым!</p>';
   $('msgs').scrollTop = 1e7;
 }
 function addMsgs(list) {
@@ -1187,10 +952,8 @@ $('msgForm').addEventListener('submit', async e => {
   if (!body || !u) return;
   $('msgIn').value = '';
   const { data, error } = await sb.from('messages').insert({ sender_id: me.id, receiver_id: u, body }).select(MSEL).single();
-  if (error) { $('msgIn').value = body; return toast(/row-level/.test(error.message || '') ? t('Писать можно только друзьям') : errText(error)); }
+  if (error) { $('msgIn').value = body; return toast(/row-level/.test(error.message || '') ? 'Писать можно только друзьям' : errText(error)); }
   if (chatWith === u) addMsgs([data]);
-  const was = STREAK.get(u);
-  if (!was?.today) { await loadStreaks(); if (chatWith === u) chatTitle(u); const s = STREAK.get(u); if (s?.today && s.days >= STREAK_MIN && !was?.today) toast(t('❄️ Серия {0} — так держать!', days(s.days))); }
 });
 $('chName').onclick = () => { if (chatWith) openUser(chatWith); };
 
@@ -1207,7 +970,6 @@ function subscribeRealtime() {
 }
 async function onMessage(m) {
   if (!m?.id) return;
-  loadStreaks().then(refreshStreakUI);
   if (chatWith === m.sender_id && curView() === 'vChat') { addMsgs([m]); markRead(m.sender_id); return; }
   await loadProfiles([m.sender_id]);
   toast('💬 @' + nameOf(m.sender_id) + ': ' + m.body.slice(0, 60), 3500);
@@ -1218,8 +980,8 @@ async function onFriendEvent(p) {
   const before = new Map([...FR].map(([k, v]) => [k, v.status]));
   await loadFriends();
   for (const [u, f] of FR) {
-    if (!before.has(u) && f.status === 'pending' && !f.out) toast(t('👋 @{0} хочет дружить', nameOf(u)), 3500);
-    if (before.get(u) === 'pending' && f.status === 'accepted' && f.out) toast(t('🎉 @{0} принял(а) заявку', nameOf(u)), 3500);
+    if (!before.has(u) && f.status === 'pending' && !f.out) toast('👋 @' + nameOf(u) + ' хочет дружить', 3500);
+    if (before.get(u) === 'pending' && f.status === 'accepted' && f.out) toast('🎉 @' + nameOf(u) + ' принял(а) заявку', 3500);
   }
   refreshCurrent();
 }
@@ -1228,7 +990,7 @@ async function onFriendEvent(p) {
 let picked = null;
 $('file').addEventListener('change', () => {
   const f = $('file').files[0]; if (!f) return;
-  if (f.size > 50 * 1024 * 1024) { toast(t('Видео больше 50 МБ — выберите покороче'), 3000); $('file').value = ''; return; }
+  if (f.size > 50 * 1024 * 1024) { toast('Видео больше 50 МБ — выберите покороче', 3000); $('file').value = ''; return; }
   picked = f;
   $('pick').querySelector('video')?.remove();
   const pv = document.createElement('video');
@@ -1236,7 +998,7 @@ $('file').addEventListener('change', () => {
   $('pick').appendChild(pv);
   setupTrim(pv);
   $('upBtn').disabled = false;
-  $('upMsg').textContent = t('{0} МБ', (f.size / 1048576).toFixed(1));
+  $('upMsg').textContent = (f.size / 1048576).toFixed(1) + ' МБ';
 });
 $('upForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -1244,7 +1006,7 @@ $('upForm').addEventListener('submit', async e => {
   $('upBtn').disabled = true; $('prog').classList.remove('hide');
   const bar = $('prog').firstElementChild; let p = 5; bar.style.width = '5%';
   const tick = setInterval(() => { p = Math.min(90, p + (90 - p) * .06); bar.style.width = p + '%'; }, 300);
-  $('upMsg').textContent = t('Загружаем… не закрывайте приложение');
+  $('upMsg').textContent = 'Загружаем… не закрывайте приложение';
   try {
     const type = picked.type || 'video/mp4';
     const ext = ({ 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'video/3gpp': '3gp', 'video/x-m4v': 'm4v' })[type] || 'mp4';
@@ -1256,11 +1018,11 @@ $('upForm').addEventListener('submit', async e => {
     const { data: nv, error } = await sb.from('videos').insert({ user_id: me.id, url, path, caption: $('caption').value.trim() }).select(SEL).single();
     if (error) throw error;
     bar.style.width = '100%';
-    toast(t('Видео опубликовано!'));
+    toast('Видео опубликовано!');
     resetUpload();
     videos.unshift(norm(nv)); go('vFeed'); renderFeed();
   } catch (err) {
-    $('upMsg').textContent = t('Ошибка: {0}', errText(err));
+    $('upMsg').textContent = 'Ошибка: ' + errText(err);
     $('upBtn').disabled = false;
   }
   clearInterval(tick); $('prog').classList.add('hide'); bar.style.width = '0';
@@ -1295,7 +1057,7 @@ function drawTrim() {
   $('tsel').style.left = (s / dur * 100) + '%';
   $('tsel').style.width = ((e - s) / dur * 100) + '%';
   $('tRange').textContent = mmss(s) + ' – ' + mmss(e);
-  $('tLen').textContent = t('{0} сек', (e - s).toFixed(1).replace('.0', ''));
+  $('tLen').textContent = (e - s).toFixed(1).replace('.0', '') + ' сек';
 }
 async function thumbs(src, dur) {
   const cv = $('tthumbs'), box = $('tline'), dpr = devicePixelRatio || 1;
@@ -1343,22 +1105,6 @@ async function thumbs(src, dur) {
   const up = () => { if (!tr?.drag) return; tr.drag = null; tr.v.currentTime = tr.s; tr.v.play().catch(() => {}); };
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
 }
-
-/* ---------- смена языка ---------- */
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === LANG) return;
-  LANG = b.dataset.lang;
-  try { localStorage.setItem('clipz-lang', LANG); } catch {}
-  applyStatic(); setMode(mode); installHint();
-  if (!started) return;
-  renderFeed();
-  const v = curView();
-  if (v === 'vMe') renderMe(true);
-  if (v === 'vUser') renderUser(true);
-  if (v === 'vFriends') { renderFriends(); if ($('fSearch').value) $('fSearch').dispatchEvent(new Event('input')); }
-  if (v === 'vChats') renderChats();
-  if (v === 'vChat') { chatGate(); if (!chatMsgs.length) renderMsgs(); }
-});
 
 /* ---------- первый запуск ---------- */
 sb.auth.getSession().then(({ data }) => { if (!data.session) $('auth').classList.remove('hide'); });
