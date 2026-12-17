@@ -1,5 +1,5 @@
 // Простой service worker: кэширует оболочку приложения, видео и данные всегда берутся из сети
-const CACHE = 'clipz-v7';
+const CACHE = 'clipz-v8';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
